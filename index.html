@@ -1,598 +1,954 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lai Ly Thuy Tien - Computer Science / AI</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            gold: '#f59e0b',
-                            goldHover: '#d97706',
-                            teal: '#14b8a6',
-                            tealHover: '#0d9488',
-                            darkBg: '#18181b',
-                            darkCard: '#27272a',
-                            darkBorder: '#3f3f46',
-                            lightBg: '#f8fafc',
-                            lightCard: '#ffffff',
-                            lightBorder: '#e2e8f0'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome Icons & Google Fonts -->
-    <link rel="icon" type="image/jpeg" href="cute cat.jpg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Lai Ly Thuy Tien | Computer Science / AI</title>
+    <link rel="icon" type="image/jpeg" href="cute%20cat.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body {
-            transition: background-color 0.3s ease, color 0.3s ease;
+        :root {
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --gold: #f59e0b; --gold-h: #d97706;
+            --teal: #14b8a6; --teal-h: #0d9488;
         }
-        .teal-link {
-            color: #0d9488;
-            transition: color 0.2s ease, text-decoration 0.2s ease;
+        [data-theme="dark"] {
+            --bg: #18181b; --card: #1f1f23; --field: #27272a; --line: #3f3f46;
+            --ink: #d4d4d8; --head: #fafafa; --muted: #a1a1aa;
+            --link: #2dd4bf; --pink: #ec4899; --pink-h: #f472b6;
+            --hdr: rgba(24,24,27,.92); --tog-bg: rgba(147,51,234,.2); --tog-ink: #d8b4fe;
         }
-        .dark .teal-link {
-            color: #2dd4bf;
+        [data-theme="light"] {
+            --bg: #f8fafc; --card: #ffffff; --field: #f1f5f9; --line: #e2e8f0;
+            --ink: #334155; --head: #0f172a; --muted: #64748b;
+            --link: #0d9488; --pink: #db2777; --pink-h: #be185d;
+            --hdr: rgba(255,255,255,.92); --tog-bg: #f3e8ff; --tog-ink: #7e22ce;
         }
-        .teal-link:hover {
-            color: #0f766e;
-            text-decoration: underline;
-        }
-        .dark .teal-link:hover {
-            color: #5eead4;
-        }
-        .pink-link {
-            color: #db2777;
-            transition: color 0.2s ease;
-        }
-        .dark .pink-link {
-            color: #ec4899;
-        }
-        .pink-link:hover {
-            color: #be185d;
-        }
-        .dark .pink-link:hover {
-            color: #f472b6;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.05);
-        }
-        .dark ::-webkit-scrollbar-track {
-            background: rgba(0,0,0,0.2);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
-            border-radius: 4px;
-        }
-        .dark ::-webkit-scrollbar-thumb {
-            background: #52525b;
-        }
-        .counter-box {
-            font-family: 'JetBrains Mono', monospace;
-            letter-spacing: 0.2em;
-        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; transition: background-color .25s, color .25s; }
+
+        h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+        ul { padding: 0; list-style: none; }
+        a { color: inherit; }
+        button { font: inherit; color: inherit; cursor: pointer; }
+        img { max-width: 100%; }
+        .hidden { display: none !important; }
+        .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+        .wrap { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+        @media (min-width: 768px) { .wrap { padding: 0 2rem; } }
+        :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        .mono { font-family: var(--mono); }
+        .label { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+        .tlink { color: var(--link); text-decoration: none; font-weight: 500; }
+        .tlink:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .plink { color: var(--pink); text-decoration: none; font-weight: 500; }
+        .plink:hover { color: var(--pink-h); }
+
+        /* Header */
+        .hdr { position: sticky; top: 0; z-index: 40; background: var(--hdr); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+        .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
+        .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; color: var(--head); letter-spacing: -.01em; white-space: nowrap; }
+        .brand img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
+        .nav { display: none; align-items: center; gap: 1.6rem; font-size: .875rem; font-weight: 500; }
+        .nav a { text-decoration: none; color: var(--muted); padding: .3rem 0; border-bottom: 2px solid transparent; transition: color .2s; }
+        .nav a:hover { color: var(--link); }
+        .nav a.active { color: var(--link); font-weight: 700; border-bottom-color: var(--teal); }
+        .tools-r { display: flex; align-items: center; gap: .5rem; }
+        .tog { background: var(--tog-bg); color: var(--tog-ink); border: 0; border-radius: 4px; padding: .45rem .8rem; font-size: .75rem; font-weight: 600; }
+        .chat { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .45rem .8rem; font-size: .75rem; font-weight: 600; color: var(--head); }
+        .chat:hover { border-color: var(--gold); color: var(--gold); }
+        .menu { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .45rem .8rem; font-size: .75rem; font-weight: 600; color: var(--head); }
+        .hdr.open .nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .25rem 1.25rem .75rem; }
+
+        .hdr.open .nav a { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+        @media (min-width: 900px) { .nav { display: flex; } .menu { display: none; } }
+        .tagline { border-bottom: 1px solid var(--line); text-align: center; padding: .45rem 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+
+        main { flex: 1; padding-bottom: 4rem; }
+        .page { display: none; }
+        .page.on { display: block; animation: fade .3s ease-out both; }
+        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+        /* Hero */
+        .hero { display: grid; gap: 2rem; padding: 3rem 0 1rem; align-items: start; }
+        .hero-fig { order: -1; }
+        @media (min-width: 720px) { .hero { grid-template-columns: 1fr auto; gap: 3.5rem; padding-top: 4rem; } .hero-fig { order: 0; } }
+        .hero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--head); margin: .6rem 0 1.75rem; }
+        .kv-list { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 38rem; }
+        .kv-row { display: grid; gap: .2rem 1.5rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
+        @media (min-width: 560px) { .kv-row { grid-template-columns: 9rem 1fr; } }
+        .kv-row dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
+        .kv-row dd { color: var(--head); }
+        .avatar { width: 9.5rem; height: 9.5rem; border: 1px solid var(--line); border-bottom: 3px solid var(--gold); background: var(--field); overflow: hidden; }
+        @media (min-width: 720px) { .avatar { width: 11rem; height: 11rem; } }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .bio { max-width: 42rem; font-size: 1.02rem; }
+        .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+
+        .btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 4px; font-weight: 600; font-size: .85rem; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: background .2s, opacity .2s; }
+        .btn-gold { background: var(--gold); color: #18181b; } .btn-gold:hover { background: var(--gold-h); }
+        .btn-teal { background: var(--teal-h); color: #fff; } .btn-teal:hover { background: #0f766e; }
+        .btn-line { background: transparent; border-color: var(--line); color: var(--head); } .btn-line:hover { border-color: var(--head); }
+        .btn-sm { padding: .5rem .9rem; font-size: .78rem; }
+        .btn:disabled { opacity: .55; cursor: not-allowed; }
+
+
+        /* Sections */
+        .sec-head { display: flex; align-items: baseline; gap: .9rem; border-top: 1px solid var(--line); padding-top: 1.1rem; margin: 3.5rem 0 1.5rem; flex-wrap: wrap; }
+        .sec-head .idx { font-family: var(--mono); font-size: .75rem; color: var(--gold); }
+        .sec-head h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.015em; color: var(--head); }
+        .sec-head .grow { flex: 1; }
+        .lead { color: var(--muted); max-width: 40rem; margin-bottom: 1.25rem; }
+        .page-title { padding: 3rem 0 .5rem; }
+        .page-title h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; color: var(--head); line-height: 1.1; margin-top: .4rem; }
+        .page-title p { color: var(--muted); margin-top: .6rem; max-width: 40rem; }
+        .page-title .row-end { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+
+        /* Build table */
+        .grid-row { display: grid; gap: .4rem 2rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+        @media (min-width: 720px) { .grid-row { grid-template-columns: 15rem 1fr; } }
+        .grid-row.hd { padding: .6rem 0; border-bottom: 1px solid var(--head); }
+        @media (max-width: 719px) { .grid-row.hd { display: none; } }
+        .grid-row .name { font-weight: 700; color: var(--head); text-decoration: none; letter-spacing: -.01em; }
+        a.name:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+        .stack { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin-top: .45rem; }
+
+        /* Entries */
+        .entries { display: grid; gap: 1.5rem; }
+        .entry { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1.5rem; transition: border-color .2s; }
+        .entry:hover { border-color: var(--gold); }
+        .entry-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+        .entry h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.015em; color: var(--head); margin-top: .35rem; line-height: 1.3; }
+        .entry h3 a { text-decoration: none; } .entry h3 a:hover { color: var(--link); }
+        .entry .sum { margin-top: .85rem; }
+        .kv2 { display: grid; gap: 1.1rem 2rem; margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+        @media (min-width: 720px) { .kv2 { grid-template-columns: 1fr 1fr; } }
+        .kv2 dt { margin-bottom: .3rem; color: var(--gold); }
+        .kv2 dd { white-space: pre-line; overflow-wrap: anywhere; }
+
+        .bul { margin-top: 1.1rem; display: grid; gap: .5rem; }
+        .bul li { position: relative; padding-left: 1.1rem; overflow-wrap: anywhere; }
+        .bul li::before { content: ''; position: absolute; left: 0; top: .7em; width: .45rem; height: 1px; background: var(--gold); }
+        .strip { display: flex; gap: .6rem; overflow-x: auto; padding: .25rem 0 .6rem; margin-top: 1.1rem; scrollbar-width: thin; }
+        .strip button { flex: none; padding: 0; border: 1px solid var(--line); background: var(--field); height: 8.5rem; cursor: zoom-in; border-radius: 3px; overflow: hidden; }
+        .strip img { height: 100%; width: auto; max-width: 18rem; min-width: 6rem; object-fit: cover; display: block; }
+        .tools { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .tbtn { font-family: var(--mono); font-size: .7rem; font-weight: 600; border: 1px solid var(--line); background: var(--field); color: var(--head); padding: .3rem .65rem; border-radius: 3px; }
+        .tbtn:hover { border-color: var(--gold); color: var(--gold); }
+        .tbtn.del:hover { border-color: var(--pink); color: var(--pink); }
+
+        /* Publication */
+        .badges { display: flex; flex-wrap: wrap; gap: .5rem; }
+        .badge { font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .04em; padding: .28rem .6rem; border: 1px solid var(--teal); color: var(--link); border-radius: 3px; }
+        .badge.gold { border-color: var(--gold); color: var(--gold); }
+        .authors { margin-top: .9rem; color: var(--ink); }
+        .authors strong { color: var(--head); }
+        .venue { margin-top: .4rem; font-style: italic; color: var(--muted); }
+        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 4px; }
+        .metric { padding: .85rem 1rem; border-left: 1px solid var(--line); }
+        .metric:first-child { border-left: 0; }
+        .metric b { display: block; font-size: 1.5rem; font-weight: 700; color: var(--head); letter-spacing: -.02em; }
+
+        /* Gallery */
+        .gal { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+        .tile { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); background: var(--field); border-radius: 4px; }
+        .tile > button.open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+        .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
+        .tile:hover img { transform: scale(1.04); }
+        .tile .tbtn { position: absolute; top: .5rem; right: .5rem; }
+        .empty { padding: 2.5rem 1rem; text-align: center; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); }
+        .empty b { display: block; color: var(--head); font-size: 1.05rem; margin-bottom: .25rem; }
+
+
+        /* Posts */
+        .post-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .post-body { margin-top: .9rem; white-space: pre-line; overflow-wrap: anywhere; }
+
+        /* Resume */
+        .pdf { width: 100%; height: 80vh; min-height: 560px; border: 1px solid var(--line); border-radius: 4px; background: var(--field); margin-top: 1.5rem; }
+
+        /* Contact form */
+        .form { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; padding: 1.5rem; display: grid; gap: 1.1rem; max-width: 40rem; }
+        .two { display: grid; gap: 1.1rem; }
+        @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+        .lbl { display: block; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
+        .field { width: 100%; background: var(--field); border: 1px solid var(--line); color: var(--head); border-radius: 4px; padding: .65rem .85rem; font: inherit; font-size: 16px; outline: none; transition: border-color .2s; }
+        @media (min-width: 768px) { .field { font-size: .9rem; } }
+        .field:focus { border-color: var(--teal); }
+        .field::placeholder { color: var(--muted); opacity: .7; }
+        textarea.field { resize: vertical; line-height: 1.6; }
+        .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        .msg-ok { border-left: 3px solid var(--teal); background: var(--field); padding: .7rem 1rem; font-size: .88rem; }
+        .msg-err { border-left: 3px solid var(--pink); background: var(--field); padding: .7rem 1rem; font-size: .88rem; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--line); padding: 1.75rem 0; font-size: .8rem; color: var(--muted); }
+        .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+        /* Modal / lightbox / toast */
+        .modal { position: fixed; inset: 0; z-index: 60; background: rgba(9,9,11,.75); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; width: 100%; max-width: 36rem; max-height: 92vh; overflow-y: auto; padding: 1.5rem; }
+        .mbox.sm { max-width: 24rem; }
+        .mbox h3 { font-size: 1.25rem; font-weight: 700; color: var(--head); margin-bottom: 1rem; }
+        .mbox form { display: grid; gap: 1rem; }
+
+        .actions { display: flex; justify-content: flex-end; gap: .6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+        .hint { font-size: .75rem; color: var(--muted); }
+        .filein { font-size: .8rem; color: var(--muted); width: 100%; }
+        .filein::file-selector-button { margin-right: .75rem; padding: .45rem .9rem; border: 1px solid var(--line); background: var(--field); color: var(--head); border-radius: 4px; font-weight: 600; cursor: pointer; }
+        .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .6rem; }
+        .pk { border: 1px solid var(--line); background: var(--field); border-radius: 3px; overflow: hidden; }
+        .pk .ph { position: relative; aspect-ratio: 4 / 3; }
+        .pk .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .pk .tag { position: absolute; left: 0; top: 0; background: var(--gold); color: #18181b; font-size: .6rem; font-weight: 700; padding: .1rem .4rem; }
+        .pk .ctl { display: flex; justify-content: space-between; padding: .2rem .3rem; }
+        .pk .ctl button { border: 0; background: none; font-size: .75rem; font-weight: 600; color: var(--head); padding: .1rem .3rem; }
+        .pk .ctl button:hover { color: var(--gold); }
+        .lb { position: fixed; inset: 0; z-index: 70; background: rgba(9,9,11,.95); display: flex; align-items: center; justify-content: center; padding: 3.5rem .75rem; }
+        @media (min-width: 640px) { .lb { padding: 3.5rem 4.5rem; } }
+        .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .lb button { position: absolute; width: 2.6rem; height: 2.6rem; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 1.4rem; line-height: 1; border-radius: 4px; }
+        .lb button:hover { background: rgba(255,255,255,.2); }
+        #lb-count { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); color: #fff; font-family: var(--mono); font-size: .75rem; }
+        #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--head); color: var(--bg); padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 4px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; max-width: calc(100vw - 2rem); }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
+        @media (prefers-reduced-motion: reduce) { .page.on { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-[#18181b] dark:text-zinc-200 min-h-screen flex flex-col font-sans transition-colors duration-300">
-    
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-50 backdrop-blur-md bg-white/90 border-b border-slate-200 dark:bg-[#18181b]/90 dark:border-zinc-800/60 transition-colors duration-200">
-        <div class="w-full px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16">
-                
-                <!-- Brand Logo & Name -->
-                <a href="#" onclick="switchTab('home')" class="flex items-center gap-2.5 font-bold text-lg text-slate-900 dark:text-zinc-100 group">
-                    <img src="cute cat.jpg" alt="Logo" class="w-8 h-8 rounded-full object-cover shrink-0" onerror="this.src='https://placehold.co/100x100/f59e0b/ffffff?text=LL'">
-                    <span>Lai Ly Thuy Tien</span>
-                </a>
-        
-                <!-- Desktop Links -->
-                <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                    <button onclick="switchTab('works')" id="nav-works" class="nav-btn text-slate-600 dark:text-zinc-300 hover:text-teal-500 transition-colors">Projects</button>
-                    <button onclick="switchTab('publications')" id="nav-publications" class="nav-btn text-slate-600 dark:text-zinc-300 hover:text-teal-500 transition-colors">Publications</button>
-                    <button onclick="switchTab('posts')" id="nav-posts" class="nav-btn text-slate-600 dark:text-zinc-300 hover:text-teal-500 transition-colors">Posts</button>
-                    <button onclick="switchTab('gallery')" id="nav-gallery" class="nav-btn text-slate-600 dark:text-zinc-300 hover:text-teal-500 transition-colors">My Art Gallery</button>
-                    <button onclick="switchTab('resume')" id="nav-resume" class="nav-btn text-slate-600 dark:text-zinc-300 hover:text-teal-500 transition-colors">Resume/CV</button>
-                </div>
-        
-                <div class="flex items-center gap-3">
-                    <!-- Theme Toggle Button -->
-                    <button id="theme-toggle" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl bg-purple-100 text-purple-700 dark:bg-purple-600/20 dark:text-purple-300 flex items-center gap-2 hover:bg-purple-200 dark:hover:bg-purple-600/30 transition-all shadow-sm text-xs font-semibold" title="Toggle Dark/Bright Mode">
-                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
-                        <span id="theme-text" class="hidden sm:inline">Dark</span>
-                    </button>
-        
-                    <!-- Mobile Hamburger Button -->
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden text-slate-600 dark:text-zinc-300 hover:text-teal-500 focus:outline-none p-1.5 rounded-lg">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                        </svg>
-                    </button>
-                </div>
+<body>
 
+    <header class="hdr" id="hdr">
+        <div class="wrap hdr-in">
+            <a class="brand" href="#home">
+                <img src="cute%20cat.jpg" alt="" onerror="this.onerror=null;this.src='https://placehold.co/100x100/f59e0b/18181b?text=LL'">
+                <span>Lai Ly Thuy Tien</span>
+            </a>
+            <nav class="nav" id="nav" aria-label="Main navigation">
+
+                <a href="#projects" data-nav="projects">Projects</a>
+                <a href="#publications" data-nav="publications">Publications</a>
+                <a href="#posts" data-nav="posts">Posts</a>
+                <a href="#gallery" data-nav="gallery">My Art Gallery</a>
+                <a href="#resume" data-nav="resume">Resume/CV</a>
+            </nav>
+            <div class="tools-r">
+                <button type="button" class="tog" id="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Bright Mode">Dark</button>
+                <button type="button" class="chat" id="chat-btn" onclick="chatBtn()">Funny chat</button>
+                <button type="button" class="menu" id="menu-btn" onclick="toggleMenu()" aria-expanded="false" aria-controls="nav">Menu</button>
             </div>
-        </div>
-    
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-zinc-800 bg-white dark:bg-[#18181b] px-4 pt-2 pb-4 space-y-2 text-sm font-medium">
-            <button onclick="switchTab('works'); closeMobileMenu()" class="block w-full text-left py-2 px-3 rounded-md text-slate-700 dark:text-zinc-200 hover:bg-amber-500/10 hover:text-amber-500 transition-colors">Projects</button>
-            <button onclick="switchTab('publications'); closeMobileMenu()" class="block w-full text-left py-2 px-3 rounded-md text-slate-700 dark:text-zinc-200 hover:bg-amber-500/10 hover:text-amber-500 transition-colors">Publications</button>
-            <button onclick="switchTab('posts'); closeMobileMenu()" class="block w-full text-left py-2 px-3 rounded-md text-slate-700 dark:text-zinc-200 hover:bg-amber-500/10 hover:text-amber-500 transition-colors">Posts</button>
-            <button onclick="switchTab('gallery'); closeMobileMenu()" class="block w-full text-left py-2 px-3 rounded-md text-slate-700 dark:text-zinc-200 hover:bg-amber-500/10 hover:text-amber-500 transition-colors">My Art Gallery</button>
-            <button onclick="switchTab('resume'); closeMobileMenu()" class="block w-full text-left py-2 px-3 rounded-md text-slate-700 dark:text-zinc-200 hover:bg-amber-500/10 hover:text-amber-500 transition-colors">Resume/CV</button>
         </div>
     </header>
+    <div class="tagline">Thought + Full</div>
 
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 pt-8 pb-16">
-        
-        <!-- Quote / Motto Pill Box -->
-        <div class="mb-8 w-full bg-white dark:bg-zinc-800/60 backdrop-blur-sm border border-slate-200 dark:border-zinc-700/50 rounded-xl py-3 px-6 text-center shadow-sm">
-            <p class="text-sm sm:text-base font-medium text-slate-700 dark:text-zinc-300 italic">
-                Thought + Full🧠🫀
-            </p>
-        </div>
+    <main class="wrap">
 
-        <!-- ================= TAB: HOME / OVERVIEW ================= -->
-        <div id="tab-home" class="tab-content space-y-10">
-            <!-- Profile Info & Square Avatar Header -->
-            <div class="flex flex-col-reverse sm:flex-row justify-between items-start sm:items-center gap-6">
-                <div class="space-y-2 max-w-xl">
-                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                        Lai Ly Thuy Tien
-                    </h1>
-                    <p class="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
-                        High School Student @ <span class="font-semibold text-slate-800 dark:text-zinc-200">Experimental High School HCMUE</span>
-                        <br>
-                        Advanced International Program
-                        <br>
-                        Specialized in Mathematics, Physics & English
-                        <br>
-                        Intended Major: <span class="text-teal-600 dark:text-teal-400 font-semibold">Computer Science & Artificial Intelligence</span>
-                    </p>
-                </div>
-
-                <!-- Enlarged Square Avatar Box -->
-                <div class="relative shrink-0">
-                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl p-1 bg-gradient-to-tr from-amber-500 via-teal-400 to-purple-600 shadow-xl">
-                        <div class="w-full h-full rounded-xl bg-white dark:bg-zinc-900 flex items-center justify-center overflow-hidden">
-                            <img src="fairy.jpg" 
-                                 alt="Lai Ly Thuy Tien Avatar" 
-                                 class="w-full h-full object-cover"
-                                 onerror="this.src='https://api.dicebear.com/7.x/bottts/svg?seed=TienLai&backgroundColor=18181b'">
-                        </div>
-                    </div>
-                    <span class="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-white dark:border-zinc-900 rounded-full" title="Active & Open for Collaboration"></span>
-                </div>
-            </div>
-
-            <!-- Works Bio Section -->
-            <section class="space-y-4">
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white underline decoration-slate-300 dark:decoration-zinc-700 underline-offset-8">
-                    Works & Background
-                </h2>
-                <p class="text-slate-700 dark:text-zinc-300 leading-relaxed text-sm sm:text-base">
-                    I am a high school senior based in Ho Chi Minh City, Vietnam. I am deeply passionate about 
-                    <a href="#works" onclick="switchTab('works')" class="teal-link font-medium">Computer Vision</a>, 
-                    <a href="#works" onclick="switchTab('works')" class="teal-link font-medium">Machine Learning</a>, and their transformative applications in 
-                    <a href="#works" onclick="switchTab('works')" class="teal-link font-medium">Biomedical AI & Healthcare</a>.
-                </p>
-
-                <!-- Languages & Hobbies -->
-                <div class="p-4 rounded-xl bg-white dark:bg-zinc-900/60 border border-slate-200 dark:border-zinc-800 space-y-2 text-sm">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 min-w-[100px]">
-                            <i class="fa-solid fa-language text-teal-500"></i> Languages:
-                        </span>
-                        <span class="text-slate-700 dark:text-zinc-300">Vietnamese (Native), English, Mandarin Chinese</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100 dark:border-zinc-800/60">
-                        <span class="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 min-w-[100px]">
-                            <i class="fa-solid fa-gamepad text-amber-500"></i> Hobbies:
-                        </span>
-                        <span class="text-slate-700 dark:text-zinc-300">Chess, Swimming</span>
-                    </div>
-                </div>
-
-                <!-- Action CTA Buttons -->
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <button onclick="switchTab('resume')" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-zinc-950 font-semibold text-sm transition-all shadow-md flex items-center gap-2 group">
-                        <span>My resume</span>
-                        <i class="fa-solid fa-chevron-right text-xs group-hover:translate-x-0.5 transition-transform"></i>
-                    </button>
-                    <a href="#contact-section" class="px-5 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition-all shadow-md flex items-center gap-2 group">
-                        <i class="fa-solid fa-paper-plane text-xs"></i>
-                        <span>Contact me</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- Reach me through -->
-            <section class="space-y-4 pt-4 border-t border-slate-200 dark:border-zinc-800">
-                <h2 class="text-lg font-bold text-slate-900 dark:text-white underline decoration-slate-300 dark:decoration-zinc-700 underline-offset-8">
-                    Reach me through
-                </h2>
-                <div class="space-y-2.5 text-sm sm:text-base font-medium">
-                    <div>
-                        <a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer" class="pink-link inline-flex items-center gap-2.5">
-                            <i class="fa-brands fa-github text-lg w-5"></i>
-                            <span>lailythuytien - Github</span>
-                        </a>
-                    </div>
-                    <div>
-                        <a href="mailto:lailythuytien@gmail.com" class="pink-link inline-flex items-center gap-2.5">
-                            <i class="fa-solid fa-envelope text-lg w-5"></i>
-                            <span>lailythuytien@gmail.com</span>
-                        </a>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Contact Section -->
-            <section id="contact-section" class="space-y-6 pt-6 border-t border-slate-200 dark:border-zinc-800">
-                <div class="border-b border-slate-200 dark:border-zinc-800 pb-3">
-                    <h2 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                        <i class="fa-solid fa-envelope-open-text text-amber-500"></i> Get In Touch / Contact Me
-                    </h2>
-                    <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1">Send a message directly to my email: <strong class="text-teal-600 dark:text-teal-400">lailythuytien@gmail.com</strong></p>
-                </div>
-
-                <form id="contact-form" action="https://formsubmit.co/lailythuytien@gmail.com" method="POST" class="bg-white dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 rounded-2xl p-6 shadow-md space-y-4">
-                    <input type="hidden" name="_subject" value="New Portfolio Message for Lai Ly Thuy Tien">
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_template" value="table">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Your Name</label>
-                            <input type="text" id="sender-name" name="name" required placeholder="John Doe" 
-                                   class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
-                        </div>
-                        <div>
-                            <label for="sender-email" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Your Email</label>
-                            <input type="email" id="sender-email" name="email" required placeholder="you@example.com" 
-                                   class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="sender-subject" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Subject</label>
-                        <input type="text" id="sender-subject" name="subject" required placeholder="Collaboration / Inquiry" 
-                               class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
-                    </div>
-
-                    <div>
-                        <label for="sender-message" class="block text-xs font-semibold text-slate-700 dark:text-zinc-300 mb-1">Message Content</label>
-                        <textarea id="sender-message" name="message" rows="4" required placeholder="Hello Tien, I would like to reach out regarding..." 
-                                  class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all resize-none"></textarea>
-                    </div>
-
-                    <div class="flex items-center justify-between pt-2">
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-zinc-950 font-bold text-sm shadow-md transition-all inline-flex items-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i>
-                            <span>Send Message Directly</span>
-                        </button>
-                        <a href="mailto:lailythuytien@gmail.com" class="text-xs text-teal-600 dark:text-teal-400 hover:underline">
-                            Or open email app directly
-                        </a>
-                    </div>
-                </form>
-            </section>
-        </div>
-
-        <!-- ================= TAB: PROJECTS (FORMERLY WORKS) ================= -->
-        <div id="tab-works" class="tab-content hidden space-y-8">
-            <div class="border-b border-slate-200 dark:border-zinc-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                    Projects
-                </h1>
-                <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Key web architecture, research projects, and deep learning models.</p>
-            </div>
-
-            <!-- Project 1 -->
-            <article class="bg-white dark:bg-zinc-900/80 rounded-2xl p-6 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4 hover:border-amber-500/50 transition-all">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400 border border-amber-500/20 flex items-center gap-1.5">
-                        <i class="fa-solid fa-scroll text-amber-500"></i> Scopus-Indexed Conference Paper
-                    </span>
-                    <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">2025</span>
-                </div>
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white">
-                    An Explainable YOLOv9 Framework for Strawberry Disease Detection
-                </h2>
-                <p class="text-xs font-mono text-amber-600 dark:text-amber-400 font-semibold">Mentee – Fulbright 2025 STEM Mentorship Program</p>
-
-                <p class="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
-                    Developed Computer Vision models for automated strawberry disease detection and agricultural disease diagnosis.
-                </p>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-center py-2">
-                    <div class="bg-slate-50 dark:bg-zinc-800/50 rounded-lg p-3 border border-slate-200 dark:border-zinc-700/50">
-                        <div class="text-xs text-slate-500 dark:text-zinc-400 font-mono">mAP@50</div>
-                        <div class="text-lg font-bold text-amber-600 dark:text-amber-400">80.3%</div>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-zinc-800/50 rounded-lg p-3 border border-slate-200 dark:border-zinc-700/50">
-                        <div class="text-xs text-slate-500 dark:text-zinc-400 font-mono">Precision</div>
-                        <div class="text-lg font-bold text-teal-600 dark:text-teal-400">85.6%</div>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-zinc-800/50 rounded-lg p-3 border border-slate-200 dark:border-zinc-700/50">
-                        <div class="text-xs text-slate-500 dark:text-zinc-400 font-mono">Recall</div>
-                        <div class="text-lg font-bold text-purple-600 dark:text-purple-400">86.7%</div>
-                    </div>
-                </div>
-
-                <ul class="space-y-2 text-sm text-slate-700 dark:text-zinc-300 list-disc list-inside leading-relaxed">
-                    <li>Developed Computer Vision models using PyTorch (ResNet101, Faster R-CNN, YOLOv11/v12, RT-DETR) for strawberry disease detection, achieving mAP@50 = 80.3%, Precision = 85.6%, Recall = 86.7%.</li>
-                    <li>Applied Grad-CAM for model interpretability and TorchMetrics for quantitative performance evaluation.</li>
-                    <li><strong class="text-emerald-600 dark:text-emerald-400">Accepted:</strong> Accepted at The Eighth International Conference on Artificial Intelligence and Computational Intelligence, a Scopus indexed conference.</li>
-                </ul>
-            </article>
-
-            <!-- Project 2 -->
-            <article class="bg-white dark:bg-zinc-900/80 rounded-2xl p-6 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4 hover:border-teal-500/50 transition-all">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-teal-500/10 text-teal-700 dark:bg-teal-500/20 dark:text-teal-400 border border-teal-500/20">
-                        Full-Stack & Web Architecture
-                    </span>
-                    <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">2025 – Present</span>
-                </div>
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white">
-                    STEM Center Web Platforms & Systems
-                </h2>
-                <p class="text-xs font-mono text-amber-600 dark:text-amber-400 font-semibold">Role: Founder & Lead Developer</p>
-
-                <ul class="space-y-2 text-sm text-slate-700 dark:text-zinc-300 list-disc list-inside leading-relaxed">
-                    <li><strong class="text-slate-900 dark:text-zinc-100">Web & Database Architecture:</strong> Designed and deployed two full-stack web platforms using HTML5, CSS3, JavaScript (ES6+), and Firebase.</li>
-                    <li><strong class="text-slate-900 dark:text-zinc-100">Security & Deployment:</strong> Applied Firebase Security Rules and domain authorization; deployed via GitHub Pages and Firebase Hosting.</li>
-                </ul>
-
-                <div class="pt-2 flex flex-wrap gap-3">
-                    <a href="https://ththstem.github.io/STEM_THTHDHSP_PAGE/" target="_blank" rel="noopener noreferrer" 
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold text-xs transition-colors shadow">
-                        <i class="fa-solid fa-globe"></i> STEM Center Website Demo
-                    </a>
-                    <a href="https://ththstem.github.io/STEM_THTHDHSP_QUANLYDUNGCU.github.io/" target="_blank" rel="noopener noreferrer" 
-                       class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-800 dark:text-zinc-200 border border-slate-300 dark:border-zinc-700 font-semibold text-xs transition-colors">
-                        <i class="fa-solid fa-boxes-stacked"></i> Lab Inventory App Demo
-                    </a>
-                </div>
-            </article>
-        </div>
-
-        <!-- ================= TAB: PUBLICATIONS ================= -->
-        <div id="tab-publications" class="tab-content hidden space-y-6">
-            <div class="border-b border-slate-200 dark:border-zinc-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                    Publications
-                </h1>
-                <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Peer-reviewed conference papers and international research works.</p>
-            </div>
-
-            <article class="bg-white dark:bg-zinc-900/80 rounded-2xl p-6 border border-slate-200 dark:border-zinc-800 shadow-sm space-y-4 hover:border-teal-500/50 transition-all">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-check"></i> Scopus Indexed Conference
-                    </span>
-                    <span class="text-xs font-mono text-slate-500 dark:text-zinc-400">2025</span>
-                </div>
-
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white leading-snug">
-                    An Explainable YOLOv9 Framework for Strawberry Disease Detection
-                </h2>
-
-                <p class="text-xs font-mono text-amber-600 dark:text-amber-400 font-semibold">
-                    Mentee – Fulbright 2025 STEM Mentorship Program
-                </p>
-
-                <div class="p-3 bg-slate-50 dark:bg-zinc-800/60 rounded-xl border border-slate-200 dark:border-zinc-700/60 text-xs space-y-1">
-                    <div class="font-semibold text-slate-800 dark:text-zinc-200">
-                        <i class="fa-solid fa-building-columns text-teal-500 mr-1.5"></i> Conference:
-                    </div>
-                    <div class="text-slate-600 dark:text-zinc-300">
-                        The Eighth International Conference on Artificial Intelligence and Computational Intelligence (AICI)
-                    </div>
-                </div>
-
-                <ul class="space-y-2 text-sm text-slate-700 dark:text-zinc-300 list-disc list-inside leading-relaxed">
-                    <li>Developed Computer Vision models using PyTorch (ResNet101, Faster R-CNN, YOLOv11/v12, RT-DETR) for strawberry disease detection, achieving <strong>mAP@50 = 80.3%</strong>, <strong>Precision = 85.6%</strong>, and <strong>Recall = 86.7%</strong>.</li>
-                    <li>Applied Grad-CAM for model interpretability and TorchMetrics for quantitative performance evaluation.</li>
-                </ul>
-            </article>
-        </div>
-
-        <!-- ================= TAB: POSTS ================= -->
-        <div id="tab-posts" class="tab-content hidden space-y-6">
-            <div class="border-b border-slate-200 dark:border-zinc-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                    Blog Posts
-                </h1>
-                <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Articles & tutorials</p>
-            </div>
-
-            <div class="bg-white dark:bg-zinc-900/50 border border-dashed border-slate-300 dark:border-zinc-800 rounded-2xl p-12 text-center space-y-4">
-                <div class="w-16 h-16 mx-auto rounded-full bg-slate-100 dark:bg-zinc-800 flex items-center justify-center text-amber-500 text-2xl">
-                    <i class="fa-solid fa-pen-nib"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Articles Coming Soon</h3>
-            </div>
-        </div>
-
-        <!-- ================= TAB: MY ART GALLERY ================= -->
-        <div id="tab-gallery" class="tab-content hidden space-y-6">
-            <div class="border-b border-slate-200 dark:border-zinc-800 pb-4">
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                    My Art Gallery
-                </h1>
-                <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">A collection of artwork and drawings.</p>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <!-- Square Art Card 1 -->
-                <div class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-lg aspect-square">
-                    <img src="(1).png" alt="Art 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x600/18181b/f59e0b?text=Artwork+(1)'">
-                </div>
-
-                <!-- Square Art Card 2 -->
-                <div class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-lg aspect-square">
-                    <img src="(2).png" alt="Art 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x600/18181b/14b8a6?text=Artwork+(2)'">
-                </div>
-
-                <!-- Square Art Card 3 -->
-                <div class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-lg aspect-square">
-                    <img src="(3).png" alt="Art 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x600/18181b/a855f7?text=Artwork+(3)'">
-                </div>
-
-                <!-- Square Art Card 4 -->
-                <div class="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-slate-200 dark:border-zinc-800 shadow-lg aspect-square">
-                    <img src="(4).png" alt="Art 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/600x600/18181b/ec4899?text=Artwork+(4)'">
-                </div>
-            </div>
-        </div>
-
-        <!-- ================= TAB: RESUME / CV ================= -->
-        <div id="tab-resume" class="tab-content hidden space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-200 dark:border-zinc-800 pb-4 gap-4">
+        <!-- HOME -->
+        <section class="page" id="page-home">
+            <div class="hero">
                 <div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
-                        Curriculum Vitae / Resume
-                    </h1>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Lai Ly Thuy Tien — Full Academic & Technical Resume</p>
+                    <p class="label">Portfolio</p>
+                    <h1>Lai Ly Thuy Tien</h1>
+                    <dl class="kv-list">
+                        <div class="kv-row"><dt>Education</dt><dd>High School Student, Experimental High School HCMUE</dd></div>
+                        <div class="kv-row"><dt>Program</dt><dd>Advanced International Program</dd></div>
+                        <div class="kv-row"><dt>Specialization</dt><dd>Mathematics, Physics &amp; English</dd></div>
+                        <div class="kv-row"><dt>Intended major</dt><dd><span class="tlink">Computer Science &amp; Artificial Intelligence</span></dd></div>
+                        <div class="kv-row"><dt>Languages</dt><dd>Vietnamese (Native), English, Mandarin Chinese</dd></div>
+                        <div class="kv-row"><dt>Interests</dt><dd>Chess, Swimming</dd></div>
+                    </dl>
                 </div>
-                <a href="LaiLyThuyTien_CV.pdf" target="_blank" download="LaiLyThuyTien_CV.pdf" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-teal-500 hover:bg-teal-600 text-zinc-950 font-bold text-xs transition-colors shrink-0 shadow">
-                    <i class="fas fa-download"></i>
-                    <span>Download CV</span>
-                </a>
+
+                <figure class="hero-fig">
+                    <div class="avatar"><img src="fairy.jpg" alt="Lai Ly Thuy Tien" onerror="this.onerror=null;this.src='https://placehold.co/400x400/27272a/f59e0b?text=LL'"></div>
+                </figure>
             </div>
 
-            <div class="w-full h-[850px] rounded-2xl overflow-hidden shadow-xl border border-slate-200 dark:border-zinc-800 bg-zinc-900">
-                <iframe 
-                    src="LaiLyThuyTien_CV.pdf" 
-                    class="w-full h-full border-none"
-                    title="Lai Ly Thuy Tien CV">
-                    <p class="p-6 text-center text-slate-400">
-                        Your browser does not support inline PDF viewing. 
-                        <a href="LaiLyThuyTien_CV.pdf" target="_blank" class="text-teal-400 underline font-semibold">Click here to view or download the CV</a>.
-                    </p>
-                </iframe>
+            <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
+            <p class="bio">
+                I am a high school senior based in Ho Chi Minh City, Vietnam. I am deeply passionate about
+                <a href="#projects" class="tlink">Computer Vision</a>,
+                <a href="#projects" class="tlink">Machine Learning</a>, and their transformative applications in
+                <a href="#publications" class="tlink">Biomedical AI &amp; Healthcare</a>.
+            </p>
+            <div class="cta">
+                <a href="#resume" class="btn btn-gold">My resume</a>
+                <a href="#contact" class="btn btn-teal">Contact me</a>
             </div>
-        </div>
 
+            <div class="sec-head"><span class="idx">02</span><h2>Build</h2></div>
+            <p class="lead" id="build-intro">Built for a 48-member STEM Club to replace manual tracking and scattered posts with practical tools.</p>
+            <div>
+                <div class="grid-row hd"><span class="label">Project</span><span class="label">Summary &amp; Stack</span></div>
+                <div id="build-list"></div>
+            </div>
+            <p style="margin-top:1.1rem"><a href="#projects" class="tlink">Read the details: why each tool exists and what changed</a></p>
+
+            <div class="sec-head"><span class="idx">03</span><h2>Reach me through</h2></div>
+            <div style="display:grid;gap:.6rem">
+                <a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer" class="plink">lailythuytien - Github</a>
+                <a href="mailto:lailythuytien@gmail.com" class="plink">lailythuytien@gmail.com</a>
+            </div>
+
+            <div class="sec-head" id="contact-sec"><span class="idx">04</span><h2>Contact</h2></div>
+
+            <p class="lead">Send a message directly to <strong class="tlink">lailythuytien@gmail.com</strong></p>
+            <form class="form" id="contact-form" onsubmit="sendContact(event)" novalidate>
+                <div class="two">
+                    <div><label class="lbl" for="c-name">Your name</label><input class="field" id="c-name" type="text" maxlength="100" autocomplete="name" placeholder="John Doe"></div>
+                    <div><label class="lbl" for="c-email">Your email</label><input class="field" id="c-email" type="email" maxlength="150" autocomplete="email" placeholder="you@example.com"></div>
+                </div>
+                <div><label class="lbl" for="c-subject">Subject</label><input class="field" id="c-subject" type="text" maxlength="150" placeholder="Collaboration / Inquiry"></div>
+                <div><label class="lbl" for="c-message">Message</label><textarea class="field" id="c-message" rows="5" maxlength="3000" placeholder="Hello Tien, I would like to reach out regarding..."></textarea></div>
+                <input class="hp" id="c-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <div id="c-status" class="hidden" role="status"></div>
+                <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+                    <button class="btn btn-gold" id="c-btn" type="submit">Send message</button>
+                    <a href="mailto:lailythuytien@gmail.com" class="tlink" style="font-size:.82rem">Or open your email app</a>
+                </div>
+            </form>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="page" id="page-projects">
+            <div class="page-title">
+                <div class="row-end">
+                    <div>
+                        <p class="label">Build</p>
+                        <h1>Projects</h1>
+                        <p>What I built, why it was needed, and what changed because of it.</p>
+                    </div>
+                    <div id="projects-admin"></div>
+                </div>
+            </div>
+            <div class="entries" id="projects-list" style="margin-top:2rem"></div>
+        </section>
+
+
+        <!-- PUBLICATIONS -->
+        <section class="page" id="page-publications">
+            <div class="page-title">
+                <div class="row-end">
+                    <div>
+                        <p class="label">Research</p>
+                        <h1>Publications</h1>
+                        <p>Peer-reviewed conference papers and international research work.</p>
+                    </div>
+                    <div id="pubs-admin"></div>
+                </div>
+            </div>
+            <div class="entries" id="pubs-list" style="margin-top:2rem"></div>
+        </section>
+
+        <!-- POSTS -->
+        <section class="page" id="page-posts">
+            <div class="page-title">
+                <div class="row-end">
+                    <div>
+                        <p class="label">Writing</p>
+                        <h1>Blog Posts</h1>
+                        <p>Articles &amp; tutorials.</p>
+                    </div>
+                    <div id="posts-admin"></div>
+                </div>
+            </div>
+            <div class="entries" id="posts-list" style="margin-top:2rem"></div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="page" id="page-gallery">
+
+            <div class="page-title">
+                <div class="row-end">
+                    <div>
+                        <p class="label">Drawing</p>
+                        <h1>My Art Gallery</h1>
+                        <p>A collection of artwork and drawings.</p>
+                    </div>
+                    <div id="gallery-admin"></div>
+                </div>
+            </div>
+            <div class="gal" id="gallery-list" style="margin-top:2rem"></div>
+        </section>
+
+        <!-- RESUME -->
+        <section class="page" id="page-resume">
+            <div class="page-title">
+                <div class="row-end">
+                    <div>
+                        <p class="label">Curriculum Vitae</p>
+                        <h1>Resume / CV</h1>
+                        <p>Lai Ly Thuy Tien, full academic and technical resume.</p>
+                    </div>
+                    <a class="btn btn-teal" href="LaiLyThuyTien_CV.pdf" download="LaiLyThuyTien_CV.pdf">Download CV</a>
+                </div>
+            </div>
+            <iframe class="pdf" src="LaiLyThuyTien_CV.pdf" title="Lai Ly Thuy Tien CV">
+                <p style="padding:1.5rem">Your browser does not support inline PDF viewing. <a class="tlink" href="LaiLyThuyTien_CV.pdf" target="_blank">Open the CV</a>.</p>
+            </iframe>
+        </section>
     </main>
 
-    <!-- Footer Section -->
-    <footer class="mt-auto border-t border-slate-200 dark:border-zinc-800 py-8 text-center text-xs text-slate-500 dark:text-zinc-500">
-        <div class="max-w-4xl mx-auto px-4 space-y-4">
-            
-            <div class="flex flex-col items-center justify-center gap-2">
-                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-200 dark:bg-zinc-800/80 border border-slate-300 dark:border-zinc-700 text-[10px] font-mono text-slate-700 dark:text-zinc-300">
-                    <i class="fa-solid fa-brain text-amber-500"></i>
-                    <span>i love panda</span>
-                </div>
-                <div class="counter-box bg-white dark:bg-zinc-900 border border-slate-300 dark:border-zinc-800 px-4 py-1.5 rounded-md text-amber-600 dark:text-amber-400 font-bold text-sm tracking-widest shadow-inner">
-                    Water Fairy
-                </div>
-            </div>
+    <footer>
 
-            <p>© 2026 Lai Ly Thuy Tien. All rights reserved.</p>
+        <div class="wrap foot">
+            <span>© 2026 Lai Ly Thuy Tien. All rights reserved.</span>
+            <span class="mono">i love panda · Water Fairy</span>
         </div>
     </footer>
 
-    <script>
-        // Tab Switcher Logic
-        function switchTab(tabId) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(el => el.classList.add('hidden'));
+    <div id="modal" class="modal hidden"><div class="mbox" id="mbox"></div></div>
+    <div id="lb" class="lb hidden" onclick="if(event.target===this)closeLb()">
+        <button type="button" style="top:.75rem;right:.75rem" onclick="closeLb()" aria-label="Close">×</button>
+        <button type="button" id="lb-prev" style="left:.75rem;top:50%;transform:translateY(-50%)" onclick="stepLb(-1)" aria-label="Previous">‹</button>
+        <button type="button" id="lb-next" style="right:.75rem;top:50%;transform:translateY(-50%)" onclick="stepLb(1)" aria-label="Next">›</button>
+        <img id="lb-img" src="" alt="">
+        <span id="lb-count"></span>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
 
-            const navBtns = document.querySelectorAll('.nav-btn');
-            navBtns.forEach(btn => {
-                btn.classList.remove('text-teal-600', 'dark:text-teal-400', 'font-bold', 'underline', 'decoration-teal-500', 'underline-offset-4');
-            });
+<script>
+/* ================= CONFIG ================= */
+// Hash SHA-256 của mật khẩu admin (không lưu mật khẩu gốc)
+const ADMIN_PIN_HASH = "c6f79918cdb313adf1017aece79c61f17fb7ce934ed56a3deb0e7d1d4f1f502a";
+// Để trống = nội dung chỉnh sửa chỉ lưu trên trình duyệt của bạn.
+// Điền URL Firebase Realtime Database (vd: https://xxx-default-rtdb.asia-southeast1.firebasedatabase.app)
+// để mọi người đều thấy nội dung bạn chỉnh sửa.
+const FIREBASE_DB_URL = "";
+const FIREBASE_NODE = "portfolio";
+const LS_KEY = "tien_portfolio_v1";
+const CONTACT_ENDPOINT = "https://formsubmit.co/ajax/lailythuytien@gmail.com";
 
-            const target = document.getElementById('tab-' + tabId);
-            if (target) {
-                target.classList.remove('hidden');
-            }
+/* ================= DEFAULT CONTENT ================= */
+const DEFAULTS = {
+    seeded: false,
+    projects: [
 
-            const targetNav = document.getElementById('nav-' + tabId);
-            if (targetNav) {
-                targetNav.classList.add('text-teal-600', 'dark:text-teal-400', 'font-bold', 'underline', 'decoration-teal-500', 'underline-offset-4');
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        {
+            id: "p-inventory",
+            title: "Lab Inventory System",
+            url: "https://ththstem.github.io/STEM_THTHDHSP_QUANLYDUNGCU.github.io/",
+            period: "2025 – Present",
+            role: "Founder & Lead Developer",
+            summary: "Digitized 200+ lab tools with Firebase Realtime Database so members can check availability and log loans independently.",
+            stack: "HTML5 · CSS3 · JavaScript (ES6+) · Firebase",
+            why: "Lab equipment loans were tracked manually, so members could not see what was available and records were easy to lose.",
+            impact: "200+ tools are now digitized. Members check availability and log loans on their own, without waiting for an officer.",
+            details: "Applied Firebase Security Rules and domain authorization.\nDeployed via GitHub Pages and Firebase Hosting.",
+            images: []
+        },
+        {
+            id: "p-website",
+            title: "STEM Club Official Website",
+            url: "https://ththstem.github.io/STEM_THTHDHSP_PAGE/#home",
+            period: "2025 – Present",
+            role: "Founder & Lead Developer",
+            summary: "Central hub for activities and member-written STEM tutorials. 30 minutes → a few clicks, >480 visits.",
+            stack: "HTML5 · CSS3 · JavaScript (ES6+) · Firebase",
+            why: "Club activities and member-written STEM tutorials were scattered across separate posts, which made them hard to find.",
+            impact: "Finding club information went from 30 minutes to a few clicks, and the site has received more than 480 visits.",
+            details: "Applied Firebase Security Rules and domain authorization.\nDeployed via GitHub Pages and Firebase Hosting.",
+            images: []
         }
+    ],
+    publications: [
+        {
+            id: "pub-yolo",
+            title: "An Explainable YOLOv9 Framework for Strawberry Disease Detection",
+            authors: "Quang-Anh Nguyen-Duc, Dinh-Thai Kim, Phuong Vu Ha, Lai Ly Thuy Tien, Tue Dang Vo",
 
-        // Mobile Menu Toggling
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        menuBtn?.addEventListener('click', () => {
-            mobileMenu?.classList.toggle('hidden');
-        });
-
-        function closeMobileMenu() {
-            mobileMenu?.classList.add('hidden');
+            venue: "The Eighth International Conference on Artificial Intelligence and Computational Intelligence (AICI 2027)",
+            status: "Scopus-indexed · Accepted",
+            presented: "Will be presented on January 2027",
+            note: "Mentee, Fulbright 2025 STEM Mentorship Program",
+            metrics: "mAP@50: 80.3%\nPrecision: 85.6%\nRecall: 86.7%",
+            bullets: "Extended the VNStr dataset for object detection by annotating 1,614 bounding boxes across 1,000 images covering 5 disease classes.\nEvaluated YOLOv9c alongside baseline architectures (YOLOv8, RT-DETR, Faster R-CNN, ResNet101); integrated Grad-CAM for model interpretability and developed an interactive Gradio web prototype."
         }
+    ],
+    posts: [],
+    gallery: [
+        { id: "g1", src: "(1).png" }, { id: "g2", src: "(2).png" },
+        { id: "g3", src: "(3).png" }, { id: "g4", src: "(4).png" }
+    ]
+};
 
-        // Theme Toggle Logic
-        function updateThemeUI(isDark) {
-            const icon = document.getElementById('theme-icon');
-            const themeText = document.getElementById('theme-text');
-            if (isDark) {
-                if (icon) icon.className = 'fa-solid fa-moon text-purple-300';
-                if (themeText) themeText.textContent = 'Dark';
-            } else {
-                if (icon) icon.className = 'fa-solid fa-sun text-amber-500';
-                if (themeText) themeText.textContent = 'Bright';
-            }
-        }
+/* ================= HELPERS ================= */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const asArray = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
+const sid = s => String(s == null ? '' : s).replace(/[^\w-]/g, '');
+const safeHref = u => /^https?:\/\//i.test(String(u || '').trim()) ? String(u).trim() : '';
+const safeImg = u => /^(?:data:image\/(?:png|jpe?g|webp|gif);base64,|https?:\/\/|[^:]*$)/i.test(String(u || '')) ? String(u) : '';
+const lines = t => String(t || '').split('\n').map(s => s.trim()).filter(Boolean);
+const newId = () => 'i' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const clone = o => JSON.parse(JSON.stringify(o));
+function linkify(escaped) {
+    return escaped.replace(/(https?:\/\/[^\s<]+)/g, m => {
+        let url = m, trail = '';
+        const mm = url.match(/[.,;:!?)\]]+$/);
+        if (mm) { trail = mm[0]; url = url.slice(0, -trail.length); }
+        return `<a class="tlink" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${trail}`;
+    });
+}
 
-        function toggleTheme() {
-            const html = document.documentElement;
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-                updateThemeUI(false);
-            } else {
-                html.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-                updateThemeUI(true);
-            }
-        }
 
-        (function initTheme() {
-            const savedTheme = localStorage.getItem('theme');
-            const html = document.documentElement;
-            if (savedTheme === 'light') {
-                html.classList.remove('dark');
-                updateThemeUI(false);
-            } else {
-                html.classList.add('dark');
-                updateThemeUI(true);
-            }
-        })();
+/* ================= DATA / STORAGE ================= */
+let data = norm(readLocal());
+let isAdmin = false;
+let remote = null;
 
-        window.onload = function() {
-            switchTab('home');
+function readLocal() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
+function norm(v) {
+    const d = clone(DEFAULTS);
+    if (!v || typeof v !== 'object') return d;
+    const seeded = !!v.seeded, out = { seeded };
+    ['projects', 'publications', 'posts', 'gallery'].forEach(k => {
+        out[k] = v[k] !== undefined ? asArray(v[k]).filter(Boolean) : (seeded ? [] : d[k]);
+    });
+    return out;
+}
+async function persist() {
+    data.seeded = true;
+    let ok = true;
+    try { localStorage.setItem(LS_KEY, JSON.stringify(data)); }
+    catch (e) { if (!remote) { toast('Storage is full. Remove some images or connect Firebase.'); ok = false; } }
+    if (remote) {
+        try { await remote.set(clone(data)); }
+        catch (e) { console.error(e); toast('Could not save online. Check your Firebase rules.'); ok = false; }
+    }
+    return ok;
+}
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function initRemote() {
+    if (!FIREBASE_DB_URL) return;
+    try {
+        await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js');
+
+        await loadScript('https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js');
+        const app = firebase.initializeApp({ databaseURL: FIREBASE_DB_URL }, 'portfolio');
+        remote = app.database().ref(FIREBASE_NODE);
+        remote.on('value', snap => { const v = snap.val(); if (v) { data = norm(v); renderAll(); } });
+    } catch (e) { console.error('Firebase init failed', e); }
+}
+
+/* ================= UI BASICS ================= */
+let theme = 'dark';
+try { theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
+function applyTheme() {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('theme-btn').textContent = theme === 'dark' ? 'Dark' : 'Bright';
+}
+function toggleTheme() { theme = theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', theme); } catch (e) {} applyTheme(); }
+function toggleMenu() {
+    const h = document.getElementById('hdr'); h.classList.toggle('open');
+    document.getElementById('menu-btn').setAttribute('aria-expanded', h.classList.contains('open'));
+}
+let toastT = null;
+function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function showModal(html, small) {
+    const box = document.getElementById('mbox');
+    box.className = 'mbox' + (small ? ' sm' : ''); box.innerHTML = html;
+    document.getElementById('modal').classList.remove('hidden');
+}
+function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('mbox').innerHTML = ''; }
+
+/* ================= ROUTING ================= */
+
+const ROUTES = ['home', 'projects', 'publications', 'posts', 'gallery', 'resume'];
+function route() {
+    let h = (location.hash || '#home').replace('#', '');
+    const wantContact = h === 'contact';
+    if (wantContact) h = 'home';
+    if (!ROUTES.includes(h)) h = 'home';
+    ROUTES.forEach(r => document.getElementById('page-' + r).classList.toggle('on', r === h));
+    document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === h));
+    document.getElementById('hdr').classList.remove('open');
+    document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
+    if (wantContact) setTimeout(() => document.getElementById('contact-sec').scrollIntoView({ behavior: 'smooth' }), 30);
+    else window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+
+/* ================= RENDER ================= */
+function renderAll() { renderBuild(); renderProjects(); renderPubs(); renderPosts(); renderGallery(); renderAdminBits(); }
+function renderAdminBits() {
+    document.getElementById('chat-btn').textContent = isAdmin ? 'Bye bye' : 'Funny chat';
+    document.getElementById('projects-admin').innerHTML = isAdmin ? `<button class="btn btn-gold btn-sm" onclick="openProject('')">Add project</button>` : '';
+    document.getElementById('pubs-admin').innerHTML = isAdmin ? `<button class="btn btn-gold btn-sm" onclick="openPub('')">Add publication</button>` : '';
+    document.getElementById('posts-admin').innerHTML = isAdmin ? `<button class="btn btn-gold btn-sm" onclick="openPost('')">New post</button>` : '';
+    document.getElementById('gallery-admin').innerHTML = isAdmin ? `<label class="btn btn-gold btn-sm" style="cursor:pointer">Add images<input type="file" accept="image/*" multiple class="sr-only" onchange="addGallery(event)"></label>` : '';
+}
+function adminTools(editFn, delFn, id) {
+    if (!isAdmin) return '';
+    return `<div class="tools"><button type="button" class="tbtn" onclick="${editFn}('${id}')">Edit</button><button type="button" class="tbtn del" onclick="${delFn}('${id}')">Delete</button></div>`;
+}
+function stripHtml(kind, id, imgs) {
+    if (!imgs.length) return '';
+    return `<div class="strip">${imgs.map((s, i) => `<button type="button" onclick="openLb('${kind}','${id}',${i})" aria-label="Open image ${i + 1}"><img src="${esc(s)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></button>`).join('')}</div>`;
+}
+
+
+function renderBuild() {
+    const list = data.projects;
+    document.getElementById('build-list').innerHTML = list.length ? list.map(p => {
+        const href = safeHref(p.url);
+        return `<div class="grid-row">
+            <div>${href ? `<a class="name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : `<span class="name">${esc(p.title)}</span>`}</div>
+            <div><p>${esc(p.summary)}</p>${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}</div>
+        </div>`;
+    }).join('') : `<p class="empty">No projects yet.</p>`;
+}
+
+function renderProjects() {
+    const el = document.getElementById('projects-list');
+    el.innerHTML = data.projects.length ? data.projects.map(p => {
+        const id = sid(p.id), href = safeHref(p.url);
+        const imgs = asArray(p.images).map(safeImg).filter(Boolean);
+        const det = lines(p.details);
+        return `<article class="entry">
+            <div class="entry-head">
+                <div>
+                    <p class="label">${esc([p.period, p.role].filter(Boolean).join(' · '))}</p>
+                    <h3>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}</h3>
+                </div>
+                ${adminTools('openProject', 'delProject', id)}
+            </div>
+            ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
+            <dl class="kv2">
+                ${p.why ? `<div><dt class="label">Why it was built</dt><dd>${esc(p.why)}</dd></div>` : ''}
+                ${p.impact ? `<div><dt class="label">Impact</dt><dd>${esc(p.impact)}</dd></div>` : ''}
+            </dl>
+            ${det.length ? `<ul class="bul">${det.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+
+            ${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}
+            ${stripHtml('proj', id, imgs)}
+            ${href ? `<p style="margin-top:1rem"><a class="tlink" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open live demo</a></p>` : ''}
+        </article>`;
+    }).join('') : `<p class="empty"><b>No projects yet</b></p>`;
+}
+
+function renderPubs() {
+    const el = document.getElementById('pubs-list');
+    el.innerHTML = data.publications.length ? data.publications.map(p => {
+        const id = sid(p.id);
+        const metrics = lines(p.metrics).map(l => { const i = l.lastIndexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : null; }).filter(Boolean);
+        const bl = lines(p.bullets);
+        const authors = esc(p.authors).replace('Lai Ly Thuy Tien', '<strong>Lai Ly Thuy Tien</strong>');
+        return `<article class="entry">
+            <div class="entry-head">
+                <div class="badges">
+                    ${p.status ? `<span class="badge">${esc(p.status)}</span>` : ''}
+                    ${p.presented ? `<span class="badge gold">${esc(p.presented)}</span>` : ''}
+                </div>
+                ${adminTools('openPub', 'delPub', id)}
+            </div>
+            <h3 style="margin-top:.9rem">${esc(p.title)}</h3>
+            ${p.authors ? `<p class="authors">${authors}</p>` : ''}
+            ${p.venue ? `<p class="venue">${esc(p.venue)}</p>` : ''}
+            ${p.note ? `<p class="stack" style="margin-top:.7rem">${esc(p.note)}</p>` : ''}
+            ${metrics.length ? `<div class="metrics">${metrics.map(m => `<div class="metric"><b>${esc(m[1])}</b><span class="label">${esc(m[0])}</span></div>`).join('')}</div>` : ''}
+            ${bl.length ? `<ul class="bul">${bl.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+        </article>`;
+    }).join('') : `<p class="empty"><b>No publications yet</b></p>`;
+}
+
+
+function renderPosts() {
+    const el = document.getElementById('posts-list');
+    el.innerHTML = data.posts.length ? data.posts.map(p => {
+        const id = sid(p.id);
+        const imgs = asArray(p.images).map(safeImg).filter(Boolean);
+        return `<article class="entry">
+            <div class="entry-head">
+                <div class="post-meta"><span class="label">${esc(p.date || '')}</span>${p.tag ? `<span class="label" style="color:var(--gold)">${esc(p.tag)}</span>` : ''}</div>
+                ${adminTools('openPost', 'delPost', id)}
+            </div>
+            <h3>${esc(p.title)}</h3>
+            <div class="post-body">${linkify(esc(p.body))}</div>
+            ${stripHtml('post', id, imgs)}
+        </article>`;
+    }).join('') : `<div class="empty"><b>Articles coming soon</b>Check back later.</div>`;
+}
+
+function renderGallery() {
+    const el = document.getElementById('gallery-list');
+    el.innerHTML = data.gallery.length ? data.gallery.map((g, i) => `
+        <div class="tile">
+            <button type="button" class="open" onclick="openLb('gal','${sid(g.id)}',${i})" aria-label="Open artwork ${i + 1}">
+                <img src="${esc(safeImg(g.src))}" alt="Artwork ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/18181b/f59e0b?text=Artwork+${i + 1}'">
+            </button>
+            ${isAdmin ? `<button type="button" class="tbtn del" onclick="delGallery('${sid(g.id)}')">Delete</button>` : ''}
+        </div>`).join('') : `<div class="empty" style="grid-column:1/-1"><b>The gallery is empty</b></div>`;
+}
+
+/* ================= LIGHTBOX ================= */
+let lbList = [], lbIdx = 0;
+function openLb(kind, id, i) {
+    if (kind === 'gal') lbList = data.gallery.map(g => safeImg(g.src));
+
+    else {
+        const src = kind === 'proj' ? data.projects : data.posts;
+        const it = src.find(x => sid(x.id) === id);
+        lbList = it ? asArray(it.images).map(safeImg).filter(Boolean) : [];
+    }
+    if (!lbList.length) return;
+    lbIdx = Math.max(0, Math.min(i, lbList.length - 1));
+    paintLb(); document.getElementById('lb').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+}
+function paintLb() {
+    document.getElementById('lb-img').src = lbList[lbIdx] || '';
+    const multi = lbList.length > 1;
+    document.getElementById('lb-prev').style.display = multi ? 'block' : 'none';
+    document.getElementById('lb-next').style.display = multi ? 'block' : 'none';
+    document.getElementById('lb-count').textContent = multi ? `${lbIdx + 1} / ${lbList.length}` : '';
+}
+function stepLb(d) { if (lbList.length < 2) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; paintLb(); }
+function closeLb() { document.getElementById('lb').classList.add('hidden'); document.body.style.overflow = ''; }
+document.addEventListener('keydown', e => {
+    const lbOpen = !document.getElementById('lb').classList.contains('hidden');
+    if (lbOpen) { if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowRight') stepLb(1); else if (e.key === 'ArrowLeft') stepLb(-1); return; }
+    if (e.key === 'Escape' && !document.getElementById('modal').classList.contains('hidden')) closeModal();
+});
+
+/* ================= IMAGES ================= */
+function compress(file, max = 1400, q = 0.82) {
+    return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onerror = reject;
+        r.onload = e => {
+            const img = new Image();
+            img.onerror = reject;
+
+            img.onload = () => {
+                let w = img.width, h = img.height;
+                if (w > max || h > max) { const k = max / Math.max(w, h); w = Math.round(w * k); h = Math.round(h * k); }
+                const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                cv.getContext('2d').drawImage(img, 0, 0, w, h);
+                resolve(cv.toDataURL('image/jpeg', q));
+            };
+            img.src = e.target.result;
         };
-    </script>
+        r.readAsDataURL(file);
+    });
+}
+let editImgs = [];
+function pickerHtml() {
+    return `<div><label class="lbl">Images</label>
+        <input type="file" accept="image/*" multiple class="filein" onchange="pickImages(event)">
+        <p class="hint" id="pk-status">The first image is the cover. Use ‹ › or "First" to reorder.</p>
+        <div class="pk-grid" id="pk-grid"></div></div>`;
+}
+function paintPicker() {
+    const g = document.getElementById('pk-grid'); if (!g) return;
+    g.innerHTML = editImgs.map((s, i) => `<div class="pk">
+        <div class="ph"><img src="${esc(safeImg(s))}" alt="">${i === 0 ? '<span class="tag">COVER</span>' : ''}</div>
+        <div class="ctl">
+            <span><button type="button" onclick="moveImg(${i},-1)" ${i === 0 ? 'disabled style="opacity:.3"' : ''}>‹</button><button type="button" onclick="moveImg(${i},1)" ${i === editImgs.length - 1 ? 'disabled style="opacity:.3"' : ''}>›</button></span>
+            ${i > 0 ? `<button type="button" onclick="firstImg(${i})">First</button>` : ''}
+            <button type="button" onclick="rmImg(${i})" aria-label="Remove">×</button>
+        </div></div>`).join('');
+}
+async function pickImages(ev) {
+    const files = Array.from(ev.target.files || []); if (!files.length) return;
+    const st = document.getElementById('pk-status'); st.textContent = 'Processing images...';
+
+    for (const f of files) { try { editImgs.push(await compress(f)); } catch (e) { console.error(e); } }
+    ev.target.value = ''; st.textContent = 'Done. The first image is the cover.'; paintPicker();
+}
+function moveImg(i, d) { const j = i + d; if (j < 0 || j >= editImgs.length) return; [editImgs[i], editImgs[j]] = [editImgs[j], editImgs[i]]; paintPicker(); }
+function firstImg(i) { const [x] = editImgs.splice(i, 1); editImgs.unshift(x); paintPicker(); }
+function rmImg(i) { editImgs.splice(i, 1); paintPicker(); }
+
+/* ================= ADMIN: login ================= */
+async function sha256(s) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function chatBtn() {
+    if (isAdmin) { isAdmin = false; renderAll(); return; }
+    showModal(`<h3>Funny chat</h3>
+        <p class="hint" style="margin:-.5rem 0 1rem">chat whatever you want</p>
+        <form onsubmit="doLogin(event)">
+            <input class="field" id="pin" type="password" required autocomplete="off" placeholder="Say something...">
+            <div class="actions">
+                <button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-gold btn-sm">Send</button>
+            </div>
+        </form>`, true);
+    setTimeout(() => { const p = document.getElementById('pin'); if (p) p.focus(); }, 30);
+}
+async function doLogin(e) {
+    e.preventDefault();
+    const v = document.getElementById('pin').value.trim();
+    let h = '';
+    try { h = await sha256(v); } catch (err) { toast('Thank you!'); return; }
+    if (h === ADMIN_PIN_HASH) { isAdmin = true; closeModal(); renderAll(); }
+    else { document.getElementById('pin').value = ''; toast('Thank you!'); }
+
+}
+
+/* ================= ADMIN: projects ================= */
+function fld(label, id, val, opt = {}) {
+    const v = esc(val || '');
+    const input = opt.rows
+        ? `<textarea class="field" id="${id}" rows="${opt.rows}" ${opt.max ? `maxlength="${opt.max}"` : ''}>${v}</textarea>`
+        : `<input class="field" id="${id}" type="text" value="${v}" ${opt.req ? 'required' : ''}>`;
+    return `<div><label class="lbl" for="${id}">${label}</label>${input}${opt.hint ? `<p class="hint">${opt.hint}</p>` : ''}</div>`;
+}
+function openProject(id) {
+    const p = id ? (data.projects.find(x => sid(x.id) === id) || {}) : {};
+    editImgs = asArray(p.images).slice();
+    showModal(`<h3>${id ? 'Edit project' : 'Add project'}</h3>
+    <form onsubmit="saveProject(event,'${id}')">
+        ${fld('Title', 'f-title', p.title, { req: true })}
+        ${fld('Link (https://...)', 'f-url', p.url)}
+        <div class="two">${fld('Period', 'f-period', p.period)}${fld('Role', 'f-role', p.role)}</div>
+        ${fld('Summary (shown in the Build table)', 'f-summary', p.summary, { rows: 3 })}
+        ${fld('Stack', 'f-stack', p.stack, { hint: 'Example: HTML5 · CSS3 · JavaScript (ES6+) · Firebase' })}
+        ${fld('Why it was built', 'f-why', p.why, { rows: 3 })}
+        ${fld('Impact', 'f-impact', p.impact, { rows: 3 })}
+        ${fld('Extra details', 'f-details', p.details, { rows: 3, hint: 'One point per line.' })}
+        ${pickerHtml()}
+        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-gold btn-sm">Save</button></div>
+    </form>`);
+    paintPicker();
+}
+async function saveProject(e, id) {
+    e.preventDefault();
+    const g = k => document.getElementById(k).value.trim();
+    const url = g('f-url');
+
+    if (url && !safeHref(url)) { toast('The link must start with https://'); return; }
+    const obj = { id: id || newId(), title: g('f-title'), url, period: g('f-period'), role: g('f-role'), summary: g('f-summary'), stack: g('f-stack'), why: g('f-why'), impact: g('f-impact'), details: g('f-details'), images: editImgs.slice() };
+    const i = data.projects.findIndex(x => sid(x.id) === id);
+    if (id && i > -1) data.projects[i] = obj; else data.projects.push(obj);
+    closeModal(); renderAll(); if (await persist()) toast('Saved');
+}
+async function delProject(id) {
+    if (!confirm('Delete this project?')) return;
+    data.projects = data.projects.filter(x => sid(x.id) !== id); renderAll(); if (await persist()) toast('Deleted');
+}
+
+/* ================= ADMIN: publications ================= */
+function openPub(id) {
+    const p = id ? (data.publications.find(x => sid(x.id) === id) || {}) : {};
+    showModal(`<h3>${id ? 'Edit publication' : 'Add publication'}</h3>
+    <form onsubmit="savePub(event,'${id}')">
+        ${fld('Title', 'f-title', p.title, { req: true })}
+        ${fld('Authors', 'f-authors', p.authors, { rows: 2, hint: 'Separated by commas. Your name is shown in bold automatically.' })}
+        ${fld('Venue', 'f-venue', p.venue, { rows: 2 })}
+        <div class="two">${fld('Status', 'f-status', p.status)}${fld('Presentation', 'f-presented', p.presented)}</div>
+        ${fld('Note', 'f-note', p.note)}
+        ${fld('Metrics', 'f-metrics', p.metrics, { rows: 3, hint: 'One per line, as "Label: value". Example: mAP@50: 80.3%' })}
+        ${fld('Contributions', 'f-bullets', p.bullets, { rows: 5, hint: 'One point per line.' })}
+        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-gold btn-sm">Save</button></div>
+    </form>`);
+}
+async function savePub(e, id) {
+    e.preventDefault();
+    const g = k => document.getElementById(k).value.trim();
+    const obj = { id: id || newId(), title: g('f-title'), authors: g('f-authors'), venue: g('f-venue'), status: g('f-status'), presented: g('f-presented'), note: g('f-note'), metrics: g('f-metrics'), bullets: g('f-bullets') };
+    const i = data.publications.findIndex(x => sid(x.id) === id);
+    if (id && i > -1) data.publications[i] = obj; else data.publications.push(obj);
+
+    closeModal(); renderAll(); if (await persist()) toast('Saved');
+}
+async function delPub(id) {
+    if (!confirm('Delete this publication?')) return;
+    data.publications = data.publications.filter(x => sid(x.id) !== id); renderAll(); if (await persist()) toast('Deleted');
+}
+
+/* ================= ADMIN: posts ================= */
+function openPost(id) {
+    const p = id ? (data.posts.find(x => sid(x.id) === id) || {}) : {};
+    editImgs = asArray(p.images).slice();
+    showModal(`<h3>${id ? 'Edit post' : 'New post'}</h3>
+    <form onsubmit="savePost(event,'${id}')">
+        ${fld('Title', 'f-title', p.title, { req: true })}
+        ${fld('Tag (optional)', 'f-tag', p.tag)}
+        ${fld('Content', 'f-body', p.body, { rows: 9 })}
+        ${pickerHtml()}
+        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-gold btn-sm">Publish</button></div>
+    </form>`);
+    paintPicker();
+}
+async function savePost(e, id) {
+    e.preventDefault();
+    const g = k => document.getElementById(k).value.trim();
+    const old = id ? data.posts.find(x => sid(x.id) === id) : null;
+    const obj = { id: id || newId(), title: g('f-title'), tag: g('f-tag'), body: document.getElementById('f-body').value.trim(), images: editImgs.slice(), date: old && old.date ? old.date : new Date().toLocaleDateString('en-GB') };
+    const i = data.posts.findIndex(x => sid(x.id) === id);
+    if (id && i > -1) data.posts[i] = obj; else data.posts.unshift(obj);
+    closeModal(); renderAll(); if (await persist()) toast('Saved');
+}
+async function delPost(id) {
+    if (!confirm('Delete this post?')) return;
+
+    data.posts = data.posts.filter(x => sid(x.id) !== id); renderAll(); if (await persist()) toast('Deleted');
+}
+
+/* ================= ADMIN: gallery ================= */
+async function addGallery(ev) {
+    const files = Array.from(ev.target.files || []); if (!files.length) return;
+    toast('Processing images...');
+    for (const f of files) { try { data.gallery.push({ id: newId(), src: await compress(f, 1400, 0.82) }); } catch (e) { console.error(e); } }
+    ev.target.value = ''; renderAll(); if (await persist()) toast('Saved');
+}
+async function delGallery(id) {
+    if (!confirm('Delete this image?')) return;
+    data.gallery = data.gallery.filter(x => sid(x.id) !== id); renderAll(); if (await persist()) toast('Deleted');
+}
+
+/* ================= CONTACT FORM ================= */
+function setStatus(type, text) {
+    const el = document.getElementById('c-status');
+    if (!type) { el.className = 'hidden'; el.textContent = ''; return; }
+    el.className = type === 'ok' ? 'msg-ok' : 'msg-err'; el.textContent = text;
+}
+async function sendContact(e) {
+    e.preventDefault();
+    const name = document.getElementById('c-name').value.trim();
+    const email = document.getElementById('c-email').value.trim();
+    const subject = document.getElementById('c-subject').value.trim();
+    const message = document.getElementById('c-message').value.trim();
+    if (document.getElementById('c-hp').value) { setStatus('ok', 'Message sent. Thank you!'); return; }
+    if (!name) return setStatus('err', 'Please enter your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus('err', 'Please enter a valid email.');
+    if (!subject) return setStatus('err', 'Please enter a subject.');
+    if (message.length < 10) return setStatus('err', 'Your message is too short (minimum 10 characters).');
+
+    let last = 0; try { last = Number(localStorage.getItem('contact_last') || 0); } catch (err) {}
+    const wait = Math.ceil((30000 - (Date.now() - last)) / 1000);
+    if (wait > 0) return setStatus('err', `Please wait ${wait}s before sending another message.`);
+
+    const btn = document.getElementById('c-btn'); btn.disabled = true; btn.textContent = 'Sending...'; setStatus(null);
+    try {
+        const res = await fetch(CONTACT_ENDPOINT, {
+            method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ name, email, subject, message, _subject: `Portfolio message: ${subject}`, _template: 'table', _captcha: 'false' })
+        });
+        let j = {}; try { j = await res.json(); } catch (err) {}
+        if (!res.ok || j.success === false || j.success === 'false') throw new Error(j.message || res.status);
+        try { localStorage.setItem('contact_last', String(Date.now())); } catch (err) {}
+        e.target.reset(); setStatus('ok', 'Message sent. Thank you, I will reply by email.');
+    } catch (err) {
+        console.error(err);
+        const mailto = `mailto:lailythuytien@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' <' + email + '>')}`;
+        const el = document.getElementById('c-status');
+        el.className = 'msg-err'; el.innerHTML = 'The message could not be sent. Please try again or <a class="tlink" href="' + esc(mailto) + '">open your email app</a>.';
+    } finally { btn.disabled = false; btn.textContent = 'Send message'; }
+}
+
+/* ================= INIT ================= */
+applyTheme();
+renderAll();
+route();
+initRemote();
+</script>
 </body>
 </html>
