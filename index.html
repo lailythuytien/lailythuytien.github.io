@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,247 +7,173 @@
     <link rel="icon" type="image/jpeg" href="cute%20cat.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-            --gold: #f59e0b; --gold-h: #d97706;
-            --teal: #14b8a6; --teal-h: #0d9488;
+        :root { --sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        [data-theme="light"] {
+            --bg: #ffffff; --card: #ffffff; --field: #f4f6f8; --line: #e6e8eb;
+            --ink: #494e52; --head: #1a4a8a; --strong: #2b2f33; --muted: #7a8087;
+            --link: #3b78b3; --red: #c62828; --hdr: #ffffff;
         }
         [data-theme="dark"] {
-            --bg: #18181b; --card: #1f1f23; --field: #27272a; --line: #3f3f46;
-            --ink: #d4d4d8; --head: #fafafa; --muted: #a1a1aa;
-            --link: #2dd4bf; --pink: #ec4899; --pink-h: #f472b6;
-            --hdr: rgba(24,24,27,.92); --tog-bg: rgba(147,51,234,.2); --tog-ink: #d8b4fe;
-        }
-        [data-theme="light"] {
-            --bg: #f8fafc; --card: #ffffff; --field: #f1f5f9; --line: #e2e8f0;
-            --ink: #334155; --head: #0f172a; --muted: #64748b;
-            --link: #0d9488; --pink: #db2777; --pink-h: #be185d;
-            --hdr: rgba(255,255,255,.92); --tog-bg: #f3e8ff; --tog-ink: #7e22ce;
+            --bg: #17191c; --card: #1e2125; --field: #262a2f; --line: #34393f;
+            --ink: #c9ced4; --head: #7fb0e8; --strong: #f1f3f5; --muted: #98a0a8;
+            --link: #6fb0ec; --red: #ff7b72; --hdr: #17191c;
         }
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; transition: background-color .25s, color .25s; }
+        body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; transition: background-color .25s, color .25s; }
         h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
         ul { padding: 0; list-style: none; }
-        a { color: inherit; }
+        a { color: var(--link); text-decoration: none; }
+        a:hover { text-decoration: underline; text-underline-offset: 3px; }
         button { font: inherit; color: inherit; cursor: pointer; }
         img { max-width: 100%; }
+        strong { color: var(--strong); }
         .hidden { display: none !important; }
         .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-        .wrap { width: 100%; max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
-        @media (min-width: 768px) { .wrap { padding: 0 2rem; } }
-        :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-        .mono { font-family: var(--mono); }
-        .label { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-        .tlink { color: var(--link); text-decoration: none; font-weight: 500; }
-        .tlink:hover { text-decoration: underline; text-underline-offset: 3px; }
-        .plink { color: var(--pink); text-decoration: none; font-weight: 500; }
-        .plink:hover { color: var(--pink-h); }
+        .wrap { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+        :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
         /* Header */
-        .hdr { position: sticky; top: 0; z-index: 40; background: var(--hdr); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-        .hdr-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
-        .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; font-weight: 700; color: var(--head); letter-spacing: -.01em; white-space: nowrap; }
-        .brand img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
-        .nav { display: none; align-items: center; gap: 1.6rem; font-size: .875rem; font-weight: 500; }
-        .nav a { text-decoration: none; color: var(--muted); padding: .3rem 0; border-bottom: 2px solid transparent; transition: color .2s; }
-        .nav a:hover { color: var(--link); }
-        .nav a.active { color: var(--link); font-weight: 700; border-bottom-color: var(--teal); }
-        .tools-r { display: flex; align-items: center; gap: .5rem; }
-        .tog { background: var(--tog-bg); color: var(--tog-ink); border: 0; border-radius: 4px; padding: .45rem .8rem; font-size: .75rem; font-weight: 600; }
-        .chat { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .45rem .8rem; font-size: .75rem; font-weight: 600; color: var(--head); }
-        .chat:hover { border-color: var(--gold); color: var(--gold); }
-        .menu { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .45rem .8rem; font-size: .75rem; font-weight: 600; color: var(--head); }
+        .hdr { position: sticky; top: 0; z-index: 40; background: var(--hdr); border-bottom: 1px solid var(--line); }
+        .hdr-in { display: flex; align-items: center; gap: 2.5rem; height: 4.2rem; }
+        .brand { font-weight: 900; font-size: 1.3rem; letter-spacing: -.01em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+        .brand:hover { text-decoration: none; color: var(--strong); }
+        .nav { display: none; align-items: center; gap: 2rem; font-size: 1.05rem; flex: 1; }
+        .nav a { color: var(--muted); padding: .2rem 0; }
+        .nav a:hover { color: var(--strong); text-decoration: none; }
+        .nav a.active { color: var(--head); font-weight: 700; }
+        .tools-r { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
+        .gbtn { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .3rem .65rem; font-size: .78rem; color: var(--muted); }
+        .gbtn:hover { color: var(--strong); border-color: var(--muted); }
+        .menu { display: inline-block; }
         .hdr.open .nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .25rem 1.25rem .75rem; }
-        .hdr.open .nav a { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+        .hdr.open .nav a { padding: .75rem 0; border-bottom: 1px solid var(--line); }
         @media (min-width: 900px) { .nav { display: flex; } .menu { display: none; } }
-        .tagline { border-bottom: 1px solid var(--line); text-align: center; padding: .45rem 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
 
-        main { flex: 1; padding-bottom: 4rem; }
+        main { flex: 1; padding: 2.5rem 0 4rem; }
         .page { display: none; }
         .page.on { display: block; animation: fade .3s ease-out both; }
-        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
-        /* Hero */
-        .hero { display: grid; gap: 2.25rem; padding: 3rem 0 1rem; align-items: center; justify-items: start; }
-        .hero-fig { order: -1; }
-        @media (min-width: 800px) { .hero { grid-template-columns: 1fr auto; gap: 4rem; padding-top: 4rem; justify-items: stretch; } .hero-fig { order: 0; } }
-        .hero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--head); margin: .6rem 0 1.75rem; }
-        .kv-list { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 38rem; }
-        .kv-row { display: grid; gap: .2rem 1.5rem; padding: .75rem 0; border-bottom: 1px solid var(--line); font-size: .92rem; }
-        @media (min-width: 560px) { .kv-row { grid-template-columns: 9rem 1fr; } }
-        .kv-row dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: .2rem; }
-        .kv-row dd { color: var(--head); }
+        /* Home layout */
+        .home { display: grid; gap: 2rem; }
+        @media (min-width: 860px) { .home { grid-template-columns: 17rem 1fr; gap: 3.5rem; align-items: start; } .side { position: sticky; top: 6rem; } }
+        .photo { width: 100%; max-width: 18rem; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: var(--field); }
+        .side h1 { font-size: 1.45rem; font-weight: 900; color: var(--strong); letter-spacing: -.01em; margin-top: 1.1rem; line-height: 1.25; }
+        .side .aff { margin-top: .5rem; font-size: 1.02rem; line-height: 1.5; }
+        .side .see { margin-top: .8rem; font-weight: 700; color: var(--strong); }
+        .contact { margin-top: 1.1rem; display: grid; gap: .45rem; font-size: .95rem; }
+        .contact li { display: flex; align-items: center; gap: .75rem; color: var(--ink); }
+        .contact svg { width: 1.05rem; height: 1.05rem; fill: var(--muted); flex: none; }
+        .copy { margin-top: 1.4rem; font-size: .8rem; color: var(--muted); }
 
-        /* Avatar: gradient frame + status dot */
-        .avatar-wrap { position: relative; width: 15rem; height: 15rem; flex: none; }
-        @media (min-width: 560px) { .avatar-wrap { width: 17rem; height: 17rem; } }
-        @media (min-width: 1000px) { .avatar-wrap { width: 19rem; height: 19rem; } }
-        .avatar { width: 100%; height: 100%; padding: 6px; border-radius: 2.2rem;
-            background: conic-gradient(from 210deg, #14b8a6, #8b5cf6 28%, #60a5fa 48%, #14b8a6 66%, #f59e0b 84%, #14b8a6); box-shadow: 0 14px 40px rgba(0,0,0,.35); }
-        .avatar-in { width: 100%; height: 100%; border-radius: calc(2.2rem - 6px); overflow: hidden; background: var(--field); }
-        .avatar-in img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .avatar-dot { position: absolute; right: .1rem; bottom: .1rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #10b981; border: 5px solid var(--bg); }
+        .main-col h2, .doc h2 { font-size: 1.35rem; font-weight: 900; color: var(--head); letter-spacing: -.005em; margin: 2.2rem 0 .7rem; line-height: 1.3; }
+        .main-col h2:first-child { margin-top: 0; }
+        .main-col p + p { margin-top: .9rem; text-align: left; }
+        .news { color: var(--red); font-style: italic; margin-top: 1.6rem; }
+        .news b { font-weight: 900; }
+        .kv { display: grid; gap: .35rem; }
+        .kv div { display: grid; gap: .1rem 1rem; }
+        @media (min-width: 560px) { .kv div { grid-template-columns: 11rem 1fr; } }
+        .kv dt { color: var(--muted); }
+        .kv dd { color: var(--strong); }
+        .stats { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: .4rem; padding: .9rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .stat b { font-size: 1.5rem; font-weight: 900; color: var(--strong); margin-right: .4rem; }
+        .stat span { font-size: .9rem; color: var(--muted); }
+        .bl { display: grid; gap: .8rem; }
+        .bl > li { position: relative; padding-left: 1.2rem; }
+        .bl > li::before { content: ''; position: absolute; left: .1rem; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+        .small { font-size: .9rem; color: var(--muted); }
+        .it { font-style: italic; }
+        .tl { display: grid; gap: .8rem; }
+        .tl li { display: grid; gap: 0 1rem; }
+        @media (min-width: 560px) { .tl li { grid-template-columns: 9.5rem 1fr; } }
+        .tl .when { color: var(--muted); }
+        .tl strong { display: block; }
 
-        .bio { max-width: 44rem; font-size: 1.02rem; }
-        .bio + .bio { margin-top: .9rem; }
-        .cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-
-        .btn { display: inline-block; padding: .7rem 1.2rem; border-radius: 4px; font-weight: 600; font-size: .85rem; border: 1px solid transparent; text-decoration: none; cursor: pointer; transition: background .2s, opacity .2s; }
-        .btn-gold { background: var(--gold); color: #18181b; } .btn-gold:hover { background: var(--gold-h); }
-        .btn-teal { background: var(--teal-h); color: #fff; } .btn-teal:hover { background: #0f766e; }
-        .btn-line { background: transparent; border-color: var(--line); color: var(--head); } .btn-line:hover { border-color: var(--head); }
-        .btn-sm { padding: .5rem .9rem; font-size: .78rem; }
+        .btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 4px; font-weight: 700; font-size: .9rem; border: 1px solid var(--head); background: var(--head); color: #fff; }
+        .btn:hover { text-decoration: none; opacity: .88; }
         .btn:disabled { opacity: .55; cursor: not-allowed; }
+        .btn-line { background: transparent; color: var(--head); }
+        .btn-sm { padding: .35rem .8rem; font-size: .82rem; }
 
-        /* Stats */
-        .stats { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); }
-        @media (min-width: 720px) { .stats { grid-template-columns: repeat(4, 1fr); } }
-        .stat { padding: 1.2rem 1.25rem; border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
-        .stat:nth-child(1), .stat:nth-child(2) { border-top: 0; }
-        .stat:nth-child(odd) { border-left: 0; }
-        @media (min-width: 720px) { .stat { border-top: 0 !important; border-left: 1px solid var(--line) !important; } .stat:first-child { border-left: 0 !important; } }
-        .stat b { display: block; font-size: 2rem; font-weight: 800; letter-spacing: -.03em; color: var(--head); line-height: 1.1; }
-        .stat span { display: block; margin-top: .3rem; font-size: .78rem; color: var(--muted); }
-
-        /* Sections */
-        .sec-head { display: flex; align-items: baseline; gap: .9rem; border-top: 1px solid var(--line); padding-top: 1.1rem; margin: 3.5rem 0 1.5rem; flex-wrap: wrap; }
-        .sec-head .idx { font-family: var(--mono); font-size: .75rem; color: var(--gold); }
-        .sec-head h2 { font-size: 1.4rem; font-weight: 700; letter-spacing: -.015em; color: var(--head); }
-        .lead { color: var(--muted); max-width: 40rem; margin-bottom: 1.25rem; }
-        .page-title { padding: 3rem 0 .5rem; }
-        .page-title h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; color: var(--head); line-height: 1.1; margin-top: .4rem; }
-        .page-title p { color: var(--muted); margin-top: .6rem; max-width: 40rem; }
-        .page-title .row-end { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
-
-        /* Research interests */
-        .interests { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
-        @media (min-width: 760px) { .interests { grid-template-columns: repeat(3, 1fr); } }
-        .interest { background: var(--card); padding: 1.4rem; }
-        .interest .n { font-family: var(--mono); font-size: .72rem; color: var(--gold); }
-        .interest h3 { font-size: 1.08rem; font-weight: 700; color: var(--head); margin: .5rem 0 .55rem; letter-spacing: -.01em; }
-        .interest p { font-size: .9rem; color: var(--ink); }
-        .interest .pri { display: inline-block; margin-top: .8rem; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--link); border: 1px solid var(--teal); border-radius: 3px; padding: .15rem .5rem; }
-
-        /* Build table */
-        .grid-row { display: grid; gap: .4rem 2rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-        @media (min-width: 720px) { .grid-row { grid-template-columns: 15rem 1fr; } }
-        .grid-row.hd { padding: .6rem 0; border-bottom: 1px solid var(--head); }
-        @media (max-width: 719px) { .grid-row.hd { display: none; } }
-        .grid-row .name { font-weight: 700; color: var(--head); text-decoration: none; letter-spacing: -.01em; }
-        a.name:hover { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
-        .stack { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin-top: .45rem; }
-
-        /* Skills */
-        .skills { display: grid; gap: 0; border-top: 1px solid var(--line); }
-        .skill-row { display: grid; gap: .5rem 2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-        @media (min-width: 640px) { .skill-row { grid-template-columns: 11rem 1fr; align-items: baseline; } }
-        .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-        .chip { font-family: var(--mono); font-size: .74rem; font-weight: 500; color: var(--head); background: var(--field); border: 1px solid var(--line); border-radius: 3px; padding: .25rem .6rem; }
-
-        /* Timeline */
-        .tl { position: relative; border-left: 1px solid var(--line); margin-left: .4rem; }
-        .tl-item { position: relative; padding: 0 0 1.75rem 1.6rem; }
-        .tl-item:last-child { padding-bottom: 0; }
-        .tl-item::before { content: ''; position: absolute; left: -5px; top: .55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
-        .tl-item.future::before { background: var(--bg); border: 1px solid var(--gold); left: -5px; }
-        .tl-item h3 { font-size: 1.02rem; font-weight: 700; color: var(--head); margin-top: .2rem; letter-spacing: -.01em; }
-        .tl-item p { font-size: .9rem; margin-top: .25rem; max-width: 40rem; }
-
-        /* Entries */
-        .entries { display: grid; gap: 1.5rem; }
-        .entry { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 1.5rem; transition: border-color .2s; }
-        .entry:hover { border-color: var(--gold); }
+        /* Doc pages */
+        .doc { max-width: 52rem; }
+        .doc > h1 { font-size: 2.1rem; font-weight: 900; color: var(--strong); letter-spacing: -.02em; line-height: 1.2; }
+        .doc > .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+        .doc .sub { margin-top: .5rem; color: var(--muted); }
+        .entries { margin-top: 1.8rem; display: grid; gap: 0; }
+        .entry { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+        .entry:first-child { border-top: 1px solid var(--line); }
         .entry-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
-        .entry h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.015em; color: var(--head); margin-top: .35rem; line-height: 1.3; }
-        .entry h3 a { text-decoration: none; } .entry h3 a:hover { color: var(--link); }
-        .entry .sum { margin-top: .85rem; }
-        .kv2 { display: grid; gap: 1.1rem 2rem; margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
-        @media (min-width: 720px) { .kv2 { grid-template-columns: 1fr 1fr; } }
-        .kv2 dt { margin-bottom: .3rem; color: var(--gold); }
-        .kv2 dd { white-space: pre-line; overflow-wrap: anywhere; }
-        .bul { margin-top: 1.1rem; display: grid; gap: .5rem; }
-        .bul li { position: relative; padding-left: 1.1rem; overflow-wrap: anywhere; }
-        .bul li::before { content: ''; position: absolute; left: 0; top: .7em; width: .45rem; height: 1px; background: var(--gold); }
-        .strip { display: flex; gap: .6rem; overflow-x: auto; padding: .25rem 0 .6rem; margin-top: 1.1rem; scrollbar-width: thin; }
-        .strip button { flex: none; padding: 0; border: 1px solid var(--line); background: var(--field); height: 8.5rem; cursor: zoom-in; border-radius: 3px; overflow: hidden; }
+        .entry h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; color: var(--link); }
+        .entry h3 a { color: var(--link); }
+        .entry .meta { font-size: .9rem; color: var(--muted); }
+        .entry p { margin-top: .5rem; }
+        .entry .lbl { font-weight: 700; color: var(--strong); }
+        .entry ul.bl { margin-top: .8rem; }
+        .tag { color: var(--red); }
+        .strip { display: flex; gap: .6rem; overflow-x: auto; padding: .25rem 0 .5rem; margin-top: .9rem; }
+        .strip button { flex: none; padding: 0; border: 1px solid var(--line); background: var(--field); height: 8rem; cursor: zoom-in; border-radius: 3px; overflow: hidden; }
         .strip img { height: 100%; width: auto; max-width: 18rem; min-width: 6rem; object-fit: cover; display: block; }
-        .tools { display: flex; flex-wrap: wrap; gap: .4rem; }
-        .tbtn { font-family: var(--mono); font-size: .7rem; font-weight: 600; border: 1px solid var(--line); background: var(--field); color: var(--head); padding: .3rem .65rem; border-radius: 3px; }
-        .tbtn:hover { border-color: var(--gold); color: var(--gold); }
-        .tbtn.del:hover { border-color: var(--pink); color: var(--pink); }
-
-        /* Publication */
-        .badges { display: flex; flex-wrap: wrap; gap: .5rem; }
-        .badge { font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .04em; padding: .28rem .6rem; border: 1px solid var(--teal); color: var(--link); border-radius: 3px; }
-        .badge.gold { border-color: var(--gold); color: var(--gold); }
-        .authors { margin-top: .9rem; color: var(--ink); }
-        .authors strong { color: var(--head); }
-        .venue { margin-top: .4rem; font-style: italic; color: var(--muted); }
-        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); margin-top: 1.25rem; border: 1px solid var(--line); border-radius: 4px; }
-        .metric { padding: .85rem 1rem; border-left: 1px solid var(--line); }
-        .metric:first-child { border-left: 0; }
-        .metric b { display: block; font-size: 1.5rem; font-weight: 700; color: var(--head); letter-spacing: -.02em; }
+        .tools { display: flex; gap: .4rem; }
+        .tbtn { font-size: .75rem; border: 1px solid var(--line); background: var(--field); color: var(--strong); padding: .2rem .6rem; border-radius: 3px; }
+        .tbtn:hover { border-color: var(--link); color: var(--link); }
+        .tbtn.del:hover { border-color: var(--red); color: var(--red); }
+        .post-body { margin-top: .7rem; white-space: pre-line; overflow-wrap: anywhere; }
+        .empty { padding: 2rem 0; color: var(--muted); }
+        .empty b { display: block; color: var(--strong); }
 
         /* Gallery */
-        .gal { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-        .tile { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); background: var(--field); border-radius: 4px; }
+        .gal { margin-top: 1.8rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+        .tile { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); background: var(--field); border-radius: 3px; }
         .tile > button.open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
         .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
         .tile:hover img { transform: scale(1.04); }
         .tile .tbtn { position: absolute; top: .5rem; right: .5rem; }
-        .empty { padding: 2.5rem 1rem; text-align: center; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); }
-        .empty b { display: block; color: var(--head); font-size: 1.05rem; margin-bottom: .25rem; }
-
-        .post-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .post-body { margin-top: .9rem; white-space: pre-line; overflow-wrap: anywhere; }
-        .pdf { width: 100%; height: 80vh; min-height: 560px; border: 1px solid var(--line); border-radius: 4px; background: var(--field); margin-top: 1.5rem; }
 
         /* Contact form */
-        .form { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; padding: 1.5rem; display: grid; gap: 1.1rem; max-width: 40rem; }
-        .two { display: grid; gap: 1.1rem; }
+        .form { display: grid; gap: 1rem; max-width: 36rem; margin-top: .8rem; }
+        .two { display: grid; gap: 1rem; }
         @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
-        .lbl { display: block; font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: .4rem; }
-        .field { width: 100%; background: var(--field); border: 1px solid var(--line); color: var(--head); border-radius: 4px; padding: .65rem .85rem; font: inherit; font-size: 16px; outline: none; transition: border-color .2s; }
-        @media (min-width: 768px) { .field { font-size: .9rem; } }
-        .field:focus { border-color: var(--teal); }
+        .lbl2 { display: block; font-size: .85rem; font-weight: 700; color: var(--strong); margin-bottom: .3rem; }
+        .field { width: 100%; background: var(--card); border: 1px solid var(--line); color: var(--strong); border-radius: 4px; padding: .6rem .8rem; font: inherit; font-size: 16px; outline: none; transition: border-color .2s; }
+        .field:focus { border-color: var(--link); }
         .field::placeholder { color: var(--muted); opacity: .7; }
         textarea.field { resize: vertical; line-height: 1.6; }
         .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-        .msg-ok { border-left: 3px solid var(--teal); background: var(--field); padding: .7rem 1rem; font-size: .88rem; }
-        .msg-err { border-left: 3px solid var(--pink); background: var(--field); padding: .7rem 1rem; font-size: .88rem; }
+        .msg-ok { border-left: 3px solid #2e9e6b; background: var(--field); padding: .6rem 1rem; font-size: .9rem; }
+        .msg-err { border-left: 3px solid var(--red); background: var(--field); padding: .6rem 1rem; font-size: .9rem; }
 
-        footer { border-top: 1px solid var(--line); padding: 1.75rem 0; font-size: .8rem; color: var(--muted); }
+        footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: .85rem; color: var(--muted); }
         .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
         /* Modal / lightbox / toast */
-        .modal { position: fixed; inset: 0; z-index: 60; background: rgba(9,9,11,.75); display: flex; align-items: center; justify-content: center; padding: 1rem; }
-        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 4px; width: 100%; max-width: 36rem; max-height: 92vh; overflow-y: auto; padding: 1.5rem; }
+        .modal { position: fixed; inset: 0; z-index: 60; background: rgba(15,17,20,.6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--head); border-radius: 4px; width: 100%; max-width: 36rem; max-height: 92vh; overflow-y: auto; padding: 1.5rem; }
         .mbox.sm { max-width: 24rem; }
-        .mbox h3 { font-size: 1.25rem; font-weight: 700; color: var(--head); margin-bottom: 1rem; }
+        .mbox h3 { font-size: 1.25rem; font-weight: 900; color: var(--strong); margin-bottom: 1rem; }
         .mbox form { display: grid; gap: 1rem; }
         .actions { display: flex; justify-content: flex-end; gap: .6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-        .hint { font-size: .75rem; color: var(--muted); }
-        .filein { font-size: .8rem; color: var(--muted); width: 100%; }
-        .filein::file-selector-button { margin-right: .75rem; padding: .45rem .9rem; border: 1px solid var(--line); background: var(--field); color: var(--head); border-radius: 4px; font-weight: 600; cursor: pointer; }
+        .hint { font-size: .78rem; color: var(--muted); }
+        .filein { font-size: .85rem; color: var(--muted); width: 100%; }
         .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .6rem; }
         .pk { border: 1px solid var(--line); background: var(--field); border-radius: 3px; overflow: hidden; }
         .pk .ph { position: relative; aspect-ratio: 4 / 3; }
         .pk .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .pk .tag { position: absolute; left: 0; top: 0; background: var(--gold); color: #18181b; font-size: .6rem; font-weight: 700; padding: .1rem .4rem; }
+        .pk .cv { position: absolute; left: 0; top: 0; background: var(--head); color: #fff; font-size: .6rem; font-weight: 700; padding: .1rem .4rem; }
         .pk .ctl { display: flex; justify-content: space-between; padding: .2rem .3rem; }
-        .pk .ctl button { border: 0; background: none; font-size: .75rem; font-weight: 600; color: var(--head); padding: .1rem .3rem; }
-        .pk .ctl button:hover { color: var(--gold); }
+        .pk .ctl button { border: 0; background: none; font-size: .78rem; font-weight: 700; color: var(--strong); padding: .1rem .3rem; }
+        .pk .ctl button:hover { color: var(--link); }
         .lb { position: fixed; inset: 0; z-index: 70; background: rgba(9,9,11,.95); display: flex; align-items: center; justify-content: center; padding: 3.5rem .75rem; }
         @media (min-width: 640px) { .lb { padding: 3.5rem 4.5rem; } }
         .lb img { max-width: 100%; max-height: 100%; object-fit: contain; }
         .lb button { position: absolute; width: 2.6rem; height: 2.6rem; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 1.4rem; line-height: 1; border-radius: 4px; }
         .lb button:hover { background: rgba(255,255,255,.2); }
-        #lb-count { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); color: #fff; font-family: var(--mono); font-size: .75rem; }
-        #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--head); color: var(--bg); padding: .65rem 1.1rem; font-size: .85rem; font-weight: 600; border-radius: 4px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; max-width: calc(100vw - 2rem); }
+        #lb-count { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); color: #fff; font-size: .8rem; }
+        #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--strong); color: var(--bg); padding: .6rem 1.1rem; font-size: .88rem; font-weight: 700; border-radius: 4px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; max-width: calc(100vw - 2rem); }
         #toast.show { opacity: 1; transform: translate(-50%, 0); }
         @media (prefers-reduced-motion: reduce) { .page.on { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
@@ -256,208 +182,169 @@
 
     <header class="hdr" id="hdr">
         <div class="wrap hdr-in">
-            <a class="brand" href="#home">
-                <img src="cute%20cat.jpg" alt="" onerror="this.onerror=null;this.src='https://placehold.co/100x100/f59e0b/18181b?text=LL'">
-                <span>Lai Ly Thuy Tien</span>
-            </a>
+            <a class="brand" href="#home">Lai Ly Thuy Tien</a>
             <nav class="nav" id="nav" aria-label="Main navigation">
                 <a href="#projects" data-nav="projects">Projects</a>
                 <a href="#publications" data-nav="publications">Publications</a>
                 <a href="#posts" data-nav="posts">Posts</a>
                 <a href="#gallery" data-nav="gallery">My Art Gallery</a>
-                <a href="#resume" data-nav="resume">Resume/CV</a>
+                <a href="LaiLyThuyTien_CV.pdf" target="_blank" rel="noopener noreferrer">Resume/CV</a>
             </nav>
             <div class="tools-r">
-                <button type="button" class="tog" id="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Bright Mode">Dark</button>
-                <button type="button" class="chat" id="chat-btn" onclick="chatBtn()">Funny chat</button>
-                <button type="button" class="menu" id="menu-btn" onclick="toggleMenu()" aria-expanded="false" aria-controls="nav">Menu</button>
+                <button type="button" class="gbtn" id="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Bright Mode">Dark</button>
+                <button type="button" class="gbtn" id="chat-btn" onclick="chatBtn()">Funny chat</button>
+                <button type="button" class="gbtn menu" id="menu-btn" onclick="toggleMenu()" aria-expanded="false" aria-controls="nav">Menu</button>
             </div>
         </div>
     </header>
-    <div class="tagline">Thought + Full</div>
 
     <main class="wrap">
 
         <!-- HOME -->
         <section class="page" id="page-home">
-            <div class="hero">
-                <div>
-                    <p class="label">Portfolio</p>
+            <div class="home">
+                <aside class="side">
+                    <img class="photo" src="fairy.jpg" alt="Lai Ly Thuy Tien" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f4f6f8/7a8087?text=LL'">
                     <h1>Lai Ly Thuy Tien</h1>
-                    <dl class="kv-list">
-                        <div class="kv-row"><dt>Education</dt><dd>High School Student, Experimental High School HCMUE</dd></div>
-                        <div class="kv-row"><dt>Program</dt><dd>Advanced International Program</dd></div>
-                        <div class="kv-row"><dt>Specialization</dt><dd>Mathematics, Physics &amp; English</dd></div>
-                        <div class="kv-row"><dt>Intended major</dt><dd><span class="tlink">Computer Science &amp; Artificial Intelligence</span></dd></div>
-                        <div class="kv-row"><dt>Languages</dt><dd>Vietnamese (Native), English, Mandarin Chinese</dd></div>
-                        <div class="kv-row"><dt>Interests</dt><dd>Chess, Swimming</dd></div>
-                    </dl>
-                </div>
-                <figure class="hero-fig">
-                    <div class="avatar-wrap">
-                        <div class="avatar"><div class="avatar-in"><img src="fairy.jpg" alt="Lai Ly Thuy Tien" onerror="this.onerror=null;this.src='https://placehold.co/600x600/27272a/f59e0b?text=LL'"></div></div>
-                        <span class="avatar-dot" title="Open to collaboration"></span>
+                    <p class="aff">High School Student<br>Experimental High School HCMUE<br>Advanced International Program</p>
+                    <p class="see">See <a href="#projects">projects</a> and <a href="#publications">publications</a>.</p>
+                    <ul class="contact">
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Ho Chi Minh City, Vietnam</span></li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:lailythuytien@gmail.com">lailythuytien@gmail.com</a></li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer">lailythuytien</a></li>
+                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></svg><a href="LaiLyThuyTien_CV.pdf" target="_blank" rel="noopener noreferrer">Resume / CV (PDF)</a></li>
+                    </ul>
+                    <p class="copy">© 2026 Lai Ly Thuy Tien</p>
+                </aside>
+
+                <div class="main-col">
+                    <h2>About Me</h2>
+                    <p>I am a high school senior based in Ho Chi Minh City, Vietnam, studying in the Advanced International Program at Experimental High School HCMUE with a specialization in Mathematics, Physics and English. I am deeply passionate about Computer Vision, Machine Learning, and their transformative applications in <a href="#publications">Biomedical AI &amp; Healthcare</a>, which is my main area of interest, as well as in environmental science.</p>
+                    <p>I aim to pursue research and applications that cross disciplinary boundaries, using AI as a tool to solve real problems in health and the environment. I intend to study Computer Science &amp; Artificial Intelligence at university. Outside of academics, I enjoy chess, swimming and drawing.</p>
+
+                    <p class="news"><b>News:</b> Our paper on explainable YOLOv9 for strawberry disease detection was accepted at AICI 2027 (Scopus-indexed), and will be presented in January 2027.</p>
+
+                    <h2>Research Interest</h2>
+                    <ul class="bl">
+                        <li><strong>Computer Vision &amp; Machine Learning:</strong> object detection and model interpretability, evaluated against strong baselines such as YOLO, RT-DETR and Faster R-CNN.</li>
+                        <li><strong>Biomedical AI &amp; Healthcare (main focus):</strong> using AI to support diagnosis and care, where being able to explain a model's decision matters as much as its accuracy.</li>
+                        <li><strong>Environment &amp; Interdisciplinary Research:</strong> applying vision and learning methods to agriculture and environmental problems, and connecting them with other fields.</li>
+                    </ul>
+
+                    <h2>At a Glance</h2>
+                    <div class="stats">
+                        <div class="stat"><b>1</b><span>Scopus-indexed paper (accepted)</span></div>
+                        <div class="stat"><b>200+</b><span>Lab tools digitized</span></div>
+                        <div class="stat"><b>48</b><span>STEM Club members served</span></div>
+                        <div class="stat"><b>480+</b><span>Visits to the club website</span></div>
                     </div>
-                </figure>
-            </div>
+                    <dl class="kv" style="margin-top:1.1rem">
+                        <div><dt>Languages</dt><dd>Vietnamese (Native), English, Mandarin Chinese</dd></div>
+                        <div><dt>Interests</dt><dd>Chess, Swimming</dd></div>
+                    </dl>
 
-            <div class="stats">
-                <div class="stat"><b>1</b><span>Scopus-indexed paper (accepted)</span></div>
-                <div class="stat"><b>200+</b><span>Lab tools digitized</span></div>
-                <div class="stat"><b>48</b><span>STEM Club members served</span></div>
-                <div class="stat"><b>480+</b><span>Visits to the club website</span></div>
-            </div>
+                    <h2>Selected Projects</h2>
+                    <p class="small" id="build-intro" style="margin-bottom:.8rem">Built for a 48-member STEM Club to replace manual tracking and scattered posts with practical tools.</p>
+                    <ul class="bl" id="build-list"></ul>
+                    <p style="margin-top:.9rem"><a href="#projects">Read the details: why each tool exists and what changed &rarr;</a></p>
 
-            <div class="sec-head"><span class="idx">01</span><h2>About</h2></div>
-            <p class="bio">
-                I am a high school senior based in Ho Chi Minh City, Vietnam. I am deeply passionate about
-                <a href="#projects" class="tlink">Computer Vision</a>,
-                <a href="#projects" class="tlink">Machine Learning</a>, and their transformative applications in
-                <a href="#publications" class="tlink">Biomedical AI &amp; Healthcare</a>, which is my main area of interest, as well as in environmental science.
-            </p>
-            <p class="bio">I aim to pursue research and applications that cross disciplinary boundaries, using AI as a tool to solve real problems in health and the environment.</p>
-            <div class="cta">
-                <a href="#resume" class="btn btn-gold">My resume</a>
-                <a href="#contact" class="btn btn-teal">Contact me</a>
-            </div>
+                    <h2>Skills &amp; Tools</h2>
+                    <ul class="bl">
+                        <li><strong>Computer vision:</strong> PyTorch, ResNet101, Faster R-CNN, YOLOv8 / v9 / v11 / v12, RT-DETR</li>
+                        <li><strong>Evaluation:</strong> Grad-CAM, TorchMetrics, mAP, Precision, Recall</li>
+                        <li><strong>Prototyping:</strong> Gradio, dataset annotation</li>
+                        <li><strong>Web:</strong> HTML5, CSS3, JavaScript (ES6+), Firebase, GitHub Pages</li>
+                    </ul>
 
-            <div class="sec-head"><span class="idx">02</span><h2>Research interests</h2></div>
-            <div class="interests">
-                <div class="interest"><span class="n">A</span><h3>Computer Vision &amp; Machine Learning</h3><p>Object detection and model interpretability, evaluated against strong baselines such as YOLO, RT-DETR and Faster R-CNN.</p></div>
-                <div class="interest"><span class="n">B</span><h3>Biomedical AI &amp; Healthcare</h3><p>Using AI to support diagnosis and care, where being able to explain a model's decision matters as much as its accuracy.</p><span class="pri">Main focus</span></div>
-                <div class="interest"><span class="n">C</span><h3>Environment &amp; Interdisciplinary Research</h3><p>Applying vision and learning methods to agriculture and environmental problems, and connecting them with other fields.</p></div>
-            </div>
+                    <h2>Milestones</h2>
+                    <ul class="tl">
+                        <li><span class="when">2025</span><div><strong>Fulbright 2025 STEM Mentorship Program</strong>Joined as a mentee and worked on explainable computer vision for strawberry disease detection.</div></li>
+                        <li><span class="when">2025 – Present</span><div><strong>Founder &amp; Lead Developer, STEM Club tools</strong>Built the Lab Inventory System and the STEM Club Official Website for a 48-member club.</div></li>
+                        <li><span class="when">2025</span><div><strong>Paper accepted at AICI 2027</strong>"An Explainable YOLOv9 Framework for Strawberry Disease Detection", a Scopus-indexed conference.</div></li>
+                        <li><span class="when">January 2027</span><div><strong>Conference presentation</strong>The paper will be presented at The Eighth International Conference on Artificial Intelligence and Computational Intelligence.</div></li>
+                    </ul>
 
-            <div class="sec-head"><span class="idx">03</span><h2>Build</h2></div>
-            <p class="lead" id="build-intro">Built for a 48-member STEM Club to replace manual tracking and scattered posts with practical tools.</p>
-            <div>
-                <div class="grid-row hd"><span class="label">Project</span><span class="label">Summary &amp; Stack</span></div>
-                <div id="build-list"></div>
-            </div>
-            <p style="margin-top:1.1rem"><a href="#projects" class="tlink">Read the details: why each tool exists and what changed</a></p>
-
-            <div class="sec-head"><span class="idx">04</span><h2>Skills &amp; tools</h2></div>
-            <div class="skills">
-                <div class="skill-row"><span class="label">Computer vision</span><div class="chips"><span class="chip">PyTorch</span><span class="chip">ResNet101</span><span class="chip">Faster R-CNN</span><span class="chip">YOLOv8 / v9 / v11 / v12</span><span class="chip">RT-DETR</span></div></div>
-                <div class="skill-row"><span class="label">Evaluation</span><div class="chips"><span class="chip">Grad-CAM</span><span class="chip">TorchMetrics</span><span class="chip">mAP · Precision · Recall</span></div></div>
-                <div class="skill-row"><span class="label">Prototyping</span><div class="chips"><span class="chip">Gradio</span><span class="chip">Dataset annotation</span></div></div>
-                <div class="skill-row"><span class="label">Web</span><div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span><span class="chip">Firebase</span><span class="chip">GitHub Pages</span></div></div>
-            </div>
-
-            <div class="sec-head"><span class="idx">05</span><h2>Milestones</h2></div>
-            <div class="tl">
-                <div class="tl-item"><span class="label">2025</span><h3>Fulbright 2025 STEM Mentorship Program</h3><p>Joined as a mentee and worked on explainable computer vision for strawberry disease detection.</p></div>
-                <div class="tl-item"><span class="label">2025 – Present</span><h3>Founder &amp; Lead Developer, STEM Club tools</h3><p>Built the Lab Inventory System and the STEM Club Official Website for a 48-member club.</p></div>
-                <div class="tl-item"><span class="label">2025</span><h3>Paper accepted at AICI 2027</h3><p>"An Explainable YOLOv9 Framework for Strawberry Disease Detection", a Scopus-indexed conference.</p></div>
-                <div class="tl-item future"><span class="label">January 2027</span><h3>Conference presentation</h3><p>The paper will be presented at The Eighth International Conference on Artificial Intelligence and Computational Intelligence.</p></div>
-            </div>
-
-            <div class="sec-head"><span class="idx">06</span><h2>Reach me through</h2></div>
-            <div style="display:grid;gap:.6rem">
-                <a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer" class="plink">lailythuytien - Github</a>
-                <a href="mailto:lailythuytien@gmail.com" class="plink">lailythuytien@gmail.com</a>
-            </div>
-
-            <div class="sec-head" id="contact-sec"><span class="idx">07</span><h2>Contact</h2></div>
-            <p class="lead">Send a message directly to <strong class="tlink">lailythuytien@gmail.com</strong></p>
-            <form class="form" id="contact-form" onsubmit="sendContact(event)" novalidate>
-                <div class="two">
-                    <div><label class="lbl" for="c-name">Your name</label><input class="field" id="c-name" type="text" maxlength="100" autocomplete="name" placeholder="Lai Tien"></div>
-                    <div><label class="lbl" for="c-email">Your email</label><input class="field" id="c-email" type="email" maxlength="150" autocomplete="email" placeholder="you@example.com"></div>
+                    <h2 id="contact-sec">Contact</h2>
+                    <p>Send a message directly to <a href="mailto:lailythuytien@gmail.com">lailythuytien@gmail.com</a></p>
+                    <form class="form" id="contact-form" onsubmit="sendContact(event)" novalidate>
+                        <div class="two">
+                            <div><label class="lbl2" for="c-name">Your name</label><input class="field" id="c-name" type="text" maxlength="100" autocomplete="name" placeholder="Lai Tien"></div>
+                            <div><label class="lbl2" for="c-email">Your email</label><input class="field" id="c-email" type="email" maxlength="150" autocomplete="email" placeholder="you@example.com"></div>
+                        </div>
+                        <div><label class="lbl2" for="c-subject">Subject</label><input class="field" id="c-subject" type="text" maxlength="150" placeholder="Collaboration / Inquiry"></div>
+                        <div><label class="lbl2" for="c-message">Message</label><textarea class="field" id="c-message" rows="5" maxlength="3000" placeholder="Hello Tien, I would like to reach out regarding..."></textarea></div>
+                        <input class="hp" id="c-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div id="c-status" class="hidden" role="status"></div>
+                        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+                            <button class="btn" id="c-btn" type="submit">Send message</button>
+                            <a href="mailto:lailythuytien@gmail.com" style="font-size:.88rem">Or open your email app</a>
+                        </div>
+                    </form>
                 </div>
-                <div><label class="lbl" for="c-subject">Subject</label><input class="field" id="c-subject" type="text" maxlength="150" placeholder="Collaboration / Inquiry"></div>
-                <div><label class="lbl" for="c-message">Message</label><textarea class="field" id="c-message" rows="5" maxlength="3000" placeholder="Hello Tien, I would like to reach out regarding..."></textarea></div>
-                <input class="hp" id="c-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <div id="c-status" class="hidden" role="status"></div>
-                <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
-                    <button class="btn btn-gold" id="c-btn" type="submit">Send message</button>
-                    <a href="mailto:lailythuytien@gmail.com" class="tlink" style="font-size:.82rem">Or open your email app</a>
-                </div>
-            </form>
+            </div>
         </section>
 
         <!-- PROJECTS -->
         <section class="page" id="page-projects">
-            <div class="page-title">
-                <div class="row-end">
+            <div class="doc">
+                <div class="row">
                     <div>
-                        <p class="label">Build</p>
                         <h1>Projects</h1>
-                        <p>What I built, why it was needed, and what changed because of it.</p>
+                        <p class="sub">What I built, why it was needed, and what changed because of it.</p>
                     </div>
                     <div id="projects-admin"></div>
                 </div>
+                <div class="entries" id="projects-list"></div>
             </div>
-            <div class="entries" id="projects-list" style="margin-top:2rem"></div>
         </section>
 
         <!-- PUBLICATIONS -->
         <section class="page" id="page-publications">
-            <div class="page-title">
-                <div class="row-end">
+            <div class="doc">
+                <div class="row">
                     <div>
-                        <p class="label">Research</p>
                         <h1>Publications</h1>
-                        <p>Peer-reviewed conference papers and international research work.</p>
+                        <p class="sub">Peer-reviewed conference papers and international research work.</p>
                     </div>
                     <div id="pubs-admin"></div>
                 </div>
+                <div class="entries" id="pubs-list"></div>
             </div>
-            <div class="entries" id="pubs-list" style="margin-top:2rem"></div>
         </section>
 
         <!-- POSTS -->
         <section class="page" id="page-posts">
-            <div class="page-title">
-                <div class="row-end">
+            <div class="doc">
+                <div class="row">
                     <div>
-                        <p class="label">Writing</p>
-                        <h1>Blog Posts</h1>
-                        <p>Articles &amp; tutorials.</p>
+                        <h1>Posts</h1>
+                        <p class="sub">Articles &amp; tutorials.</p>
                     </div>
                     <div id="posts-admin"></div>
                 </div>
+                <div class="entries" id="posts-list"></div>
             </div>
-            <div class="entries" id="posts-list" style="margin-top:2rem"></div>
         </section>
 
         <!-- GALLERY -->
         <section class="page" id="page-gallery">
-            <div class="page-title">
-                <div class="row-end">
+            <div class="doc" style="max-width:none">
+                <div class="row">
                     <div>
-                        <p class="label">Drawing</p>
                         <h1>My Art Gallery</h1>
-                        <p>A collection of artwork and drawings.</p>
+                        <p class="sub">A collection of artwork and drawings.</p>
                     </div>
                     <div id="gallery-admin"></div>
                 </div>
+                <div class="gal" id="gallery-list"></div>
             </div>
-            <div class="gal" id="gallery-list" style="margin-top:2rem"></div>
-        </section>
-
-        <!-- RESUME -->
-        <section class="page" id="page-resume">
-            <div class="page-title">
-                <div class="row-end">
-                    <div>
-                        <p class="label">Curriculum Vitae</p>
-                        <h1>Resume / CV</h1>
-                        <p>Lai Ly Thuy Tien, full academic and technical resume.</p>
-                    </div>
-                    <a class="btn btn-teal" href="LaiLyThuyTien_CV.pdf" download="LaiLyThuyTien_CV.pdf">Download CV</a>
-                </div>
-            </div>
-            <iframe class="pdf" src="LaiLyThuyTien_CV.pdf" title="Lai Ly Thuy Tien CV">
-                <p style="padding:1.5rem">Your browser does not support inline PDF viewing. <a class="tlink" href="LaiLyThuyTien_CV.pdf" target="_blank">Open the CV</a>.</p>
-            </iframe>
         </section>
     </main>
 
     <footer>
         <div class="wrap foot">
             <span>© 2026 Lai Ly Thuy Tien. All rights reserved.</span>
-            <span class="mono">i love panda · Water Fairy</span>
+            <span>i love panda · Water Fairy</span>
         </div>
     </footer>
 
@@ -552,7 +439,7 @@ function linkify(escaped) {
         let url = m, trail = '';
         const mm = url.match(/[.,;:!?)\]]+$/);
         if (mm) { trail = mm[0]; url = url.slice(0, -trail.length); }
-        return `<a class="tlink" href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${trail}`;
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${trail}`;
     });
 }
 
@@ -595,11 +482,11 @@ async function initRemote() {
 }
 
 /* ================= UI BASICS ================= */
-let theme = 'dark';
-try { theme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
+let theme = 'light';
+try { theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
 function applyTheme() {
     document.documentElement.setAttribute('data-theme', theme);
-    document.getElementById('theme-btn').textContent = theme === 'dark' ? 'Dark' : 'Bright';
+    document.getElementById('theme-btn').textContent = theme === 'dark' ? 'Light' : 'Dark';
 }
 function toggleTheme() { theme = theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', theme); } catch (e) {} applyTheme(); }
 function toggleMenu() {
@@ -619,14 +506,14 @@ function showModal(html, small) {
 function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('mbox').innerHTML = ''; }
 
 /* ================= ROUTING ================= */
-const ROUTES = ['home', 'projects', 'publications', 'posts', 'gallery', 'resume'];
+const ROUTES = ['home', 'projects', 'publications', 'posts', 'gallery'];
 function route() {
     let h = (location.hash || '#home').replace('#', '');
     const wantContact = h === 'contact';
     if (wantContact) h = 'home';
     if (!ROUTES.includes(h)) h = 'home';
     ROUTES.forEach(r => document.getElementById('page-' + r).classList.toggle('on', r === h));
-    document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('active', a.dataset.nav === h));
+    document.querySelectorAll('.nav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === h));
     document.getElementById('hdr').classList.remove('open');
     document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
     if (wantContact) setTimeout(() => document.getElementById('contact-sec').scrollIntoView({ behavior: 'smooth' }), 30);
@@ -638,10 +525,10 @@ window.addEventListener('hashchange', route);
 function renderAll() { renderBuild(); renderProjects(); renderPubs(); renderPosts(); renderGallery(); renderAdminBits(); }
 function renderAdminBits() {
     document.getElementById('chat-btn').textContent = isAdmin ? 'Bye bye' : 'Funny chat';
-    document.getElementById('projects-admin').innerHTML = isAdmin ? `<button class="btn btn-gold btn-sm" onclick="openProject('')">Add project</button>` : '';
-    document.getElementById('pubs-admin').innerHTML = isAdmin ? `<button class="btn btn-gold btn-sm" onclick="openPub('')">Add publication</button>` : '';
-    document.getElementById('posts-admin').innerHTML = isAdmin ? `<button class="btn btn-gold btn-sm" onclick="openPost('')">New post</button>` : '';
-    document.getElementById('gallery-admin').innerHTML = isAdmin ? `<label class="btn btn-gold btn-sm" style="cursor:pointer">Add images<input type="file" accept="image/*" multiple class="sr-only" onchange="addGallery(event)"></label>` : '';
+    document.getElementById('projects-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openProject('')">Add project</button>` : '';
+    document.getElementById('pubs-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openPub('')">Add publication</button>` : '';
+    document.getElementById('posts-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openPost('')">New post</button>` : '';
+    document.getElementById('gallery-admin').innerHTML = isAdmin ? `<label class="btn btn-sm" style="cursor:pointer">Add images<input type="file" accept="image/*" multiple class="sr-only" onchange="addGallery(event)"></label>` : '';
 }
 function adminTools(editFn, delFn, id) {
     if (!isAdmin) return '';
@@ -656,11 +543,8 @@ function renderBuild() {
     const list = data.projects;
     document.getElementById('build-list').innerHTML = list.length ? list.map(p => {
         const href = safeHref(p.url);
-        return `<div class="grid-row">
-            <div>${href ? `<a class="name" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : `<span class="name">${esc(p.title)}</span>`}</div>
-            <div><p>${esc(p.summary)}</p>${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}</div>
-        </div>`;
-    }).join('') : `<p class="empty">No projects yet.</p>`;
+        return `<li>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"><strong style="color:inherit">${esc(p.title)}</strong></a>` : `<strong>${esc(p.title)}</strong>`}. ${esc(p.summary)}${p.stack ? `<br><span class="small it">${esc(p.stack)}</span>` : ''}</li>`;
+    }).join('') : `<li class="empty">No projects yet.</li>`;
 }
 
 function renderProjects() {
@@ -672,20 +556,18 @@ function renderProjects() {
         return `<article class="entry">
             <div class="entry-head">
                 <div>
-                    <p class="label">${esc([p.period, p.role].filter(Boolean).join(' · '))}</p>
                     <h3>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}</h3>
+                    <p class="meta" style="margin-top:.2rem">${esc([p.period, p.role].filter(Boolean).join(' · '))}</p>
                 </div>
                 ${adminTools('openProject', 'delProject', id)}
             </div>
-            ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
-            <dl class="kv2">
-                ${p.why ? `<div><dt class="label">Why it was built</dt><dd>${esc(p.why)}</dd></div>` : ''}
-                ${p.impact ? `<div><dt class="label">Impact</dt><dd>${esc(p.impact)}</dd></div>` : ''}
-            </dl>
-            ${det.length ? `<ul class="bul">${det.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-            ${p.stack ? `<p class="stack">${esc(p.stack)}</p>` : ''}
+            ${p.summary ? `<p>${esc(p.summary)}</p>` : ''}
+            ${p.why ? `<p><span class="lbl">Why it was built.</span> ${esc(p.why)}</p>` : ''}
+            ${p.impact ? `<p><span class="lbl">Impact.</span> ${esc(p.impact)}</p>` : ''}
+            ${det.length ? `<ul class="bl">${det.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+            ${p.stack ? `<p class="small it">${esc(p.stack)}</p>` : ''}
             ${stripHtml('proj', id, imgs)}
-            ${href ? `<p style="margin-top:1rem"><a class="tlink" href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open live demo</a></p>` : ''}
+            ${href ? `<p>[<a class="tag" href="${esc(href)}" target="_blank" rel="noopener noreferrer">demo</a>]</p>` : ''}
         </article>`;
     }).join('') : `<p class="empty"><b>No projects yet</b></p>`;
 }
@@ -697,20 +579,18 @@ function renderPubs() {
         const metrics = lines(p.metrics).map(l => { const i = l.lastIndexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : null; }).filter(Boolean);
         const bl = lines(p.bullets);
         const authors = esc(p.authors).replace('Lai Ly Thuy Tien', '<strong>Lai Ly Thuy Tien</strong>');
+        const badges = [p.status, p.presented].filter(Boolean).map(esc).join(' · ');
         return `<article class="entry">
             <div class="entry-head">
-                <div class="badges">
-                    ${p.status ? `<span class="badge">${esc(p.status)}</span>` : ''}
-                    ${p.presented ? `<span class="badge gold">${esc(p.presented)}</span>` : ''}
-                </div>
+                <h3>${esc(p.title)}</h3>
                 ${adminTools('openPub', 'delPub', id)}
             </div>
-            <h3 style="margin-top:.9rem">${esc(p.title)}</h3>
-            ${p.authors ? `<p class="authors">${authors}</p>` : ''}
-            ${p.venue ? `<p class="venue">${esc(p.venue)}</p>` : ''}
-            ${p.note ? `<p class="stack" style="margin-top:.7rem">${esc(p.note)}</p>` : ''}
-            ${metrics.length ? `<div class="metrics">${metrics.map(m => `<div class="metric"><b>${esc(m[1])}</b><span class="label">${esc(m[0])}</span></div>`).join('')}</div>` : ''}
-            ${bl.length ? `<ul class="bul">${bl.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
+            ${p.authors ? `<p>${authors}</p>` : ''}
+            ${p.venue ? `<p class="it">${esc(p.venue)}</p>` : ''}
+            ${badges ? `<p><span class="tag">${badges}</span></p>` : ''}
+            ${p.note ? `<p class="small">${esc(p.note)}</p>` : ''}
+            ${metrics.length ? `<p><span class="lbl">Results.</span> ${metrics.map(m => `${esc(m[0])} <strong>${esc(m[1])}</strong>`).join(' · ')}</p>` : ''}
+            ${bl.length ? `<ul class="bl">${bl.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
         </article>`;
     }).join('') : `<p class="empty"><b>No publications yet</b></p>`;
 }
@@ -722,10 +602,12 @@ function renderPosts() {
         const imgs = asArray(p.images).map(safeImg).filter(Boolean);
         return `<article class="entry">
             <div class="entry-head">
-                <div class="post-meta"><span class="label">${esc(p.date || '')}</span>${p.tag ? `<span class="label" style="color:var(--gold)">${esc(p.tag)}</span>` : ''}</div>
+                <div>
+                    <h3>${esc(p.title)}</h3>
+                    <p class="meta" style="margin-top:.2rem">${esc(p.date || '')}${p.tag ? ` · <span class="tag">${esc(p.tag)}</span>` : ''}</p>
+                </div>
                 ${adminTools('openPost', 'delPost', id)}
             </div>
-            <h3>${esc(p.title)}</h3>
             <div class="post-body">${linkify(esc(p.body))}</div>
             ${stripHtml('post', id, imgs)}
         </article>`;
@@ -737,7 +619,7 @@ function renderGallery() {
     el.innerHTML = data.gallery.length ? data.gallery.map((g, i) => `
         <div class="tile">
             <button type="button" class="open" onclick="openLb('gal','${sid(g.id)}',${i})" aria-label="Open artwork ${i + 1}">
-                <img src="${esc(safeImg(g.src))}" alt="Artwork ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/18181b/f59e0b?text=Artwork+${i + 1}'">
+                <img src="${esc(safeImg(g.src))}" alt="Artwork ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/f4f6f8/7a8087?text=Artwork+${i + 1}'">
             </button>
             ${isAdmin ? `<button type="button" class="tbtn del" onclick="delGallery('${sid(g.id)}')">Delete</button>` : ''}
         </div>`).join('') : `<div class="empty" style="grid-column:1/-1"><b>The gallery is empty</b></div>`;
@@ -793,7 +675,7 @@ function compress(file, max = 1400, q = 0.82) {
 }
 let editImgs = [];
 function pickerHtml() {
-    return `<div><label class="lbl">Images</label>
+    return `<div><label class="lbl2">Images</label>
         <input type="file" accept="image/*" multiple class="filein" onchange="pickImages(event)">
         <p class="hint" id="pk-status">The first image is the cover. Use ‹ › or "First" to reorder.</p>
         <div class="pk-grid" id="pk-grid"></div></div>`;
@@ -801,7 +683,7 @@ function pickerHtml() {
 function paintPicker() {
     const g = document.getElementById('pk-grid'); if (!g) return;
     g.innerHTML = editImgs.map((s, i) => `<div class="pk">
-        <div class="ph"><img src="${esc(safeImg(s))}" alt="">${i === 0 ? '<span class="tag">COVER</span>' : ''}</div>
+        <div class="ph"><img src="${esc(safeImg(s))}" alt="">${i === 0 ? '<span class="cv">COVER</span>' : ''}</div>
         <div class="ctl">
             <span><button type="button" onclick="moveImg(${i},-1)" ${i === 0 ? 'disabled style="opacity:.3"' : ''}>‹</button><button type="button" onclick="moveImg(${i},1)" ${i === editImgs.length - 1 ? 'disabled style="opacity:.3"' : ''}>›</button></span>
             ${i > 0 ? `<button type="button" onclick="firstImg(${i})">First</button>` : ''}
@@ -831,7 +713,7 @@ function chatBtn() {
             <input class="field" id="pin" type="password" required autocomplete="off" placeholder="Say something...">
             <div class="actions">
                 <button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button>
-                <button type="submit" class="btn btn-gold btn-sm">Send</button>
+                <button type="submit" class="btn btn-sm">Send</button>
             </div>
         </form>`, true);
     setTimeout(() => { const p = document.getElementById('pin'); if (p) p.focus(); }, 30);
@@ -851,7 +733,7 @@ function fld(label, id, val, opt = {}) {
     const input = opt.rows
         ? `<textarea class="field" id="${id}" rows="${opt.rows}" ${opt.max ? `maxlength="${opt.max}"` : ''}>${v}</textarea>`
         : `<input class="field" id="${id}" type="text" value="${v}" ${opt.req ? 'required' : ''}>`;
-    return `<div><label class="lbl" for="${id}">${label}</label>${input}${opt.hint ? `<p class="hint">${opt.hint}</p>` : ''}</div>`;
+    return `<div><label class="lbl2" for="${id}">${label}</label>${input}${opt.hint ? `<p class="hint">${opt.hint}</p>` : ''}</div>`;
 }
 function openProject(id) {
     const p = id ? (data.projects.find(x => sid(x.id) === id) || {}) : {};
@@ -861,13 +743,13 @@ function openProject(id) {
         ${fld('Title', 'f-title', p.title, { req: true })}
         ${fld('Link (https://...)', 'f-url', p.url)}
         <div class="two">${fld('Period', 'f-period', p.period)}${fld('Role', 'f-role', p.role)}</div>
-        ${fld('Summary (shown in the Build table)', 'f-summary', p.summary, { rows: 3 })}
+        ${fld('Summary (shown in the Selected Projects list)', 'f-summary', p.summary, { rows: 3 })}
         ${fld('Stack', 'f-stack', p.stack, { hint: 'Example: HTML5 · CSS3 · JavaScript (ES6+) · Firebase' })}
         ${fld('Why it was built', 'f-why', p.why, { rows: 3 })}
         ${fld('Impact', 'f-impact', p.impact, { rows: 3 })}
         ${fld('Extra details', 'f-details', p.details, { rows: 3, hint: 'One point per line.' })}
         ${pickerHtml()}
-        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-gold btn-sm">Save</button></div>
+        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Save</button></div>
     </form>`);
     paintPicker();
 }
@@ -898,7 +780,7 @@ function openPub(id) {
         ${fld('Note', 'f-note', p.note)}
         ${fld('Metrics', 'f-metrics', p.metrics, { rows: 3, hint: 'One per line, as "Label: value". Example: mAP@50: 80.3%' })}
         ${fld('Contributions', 'f-bullets', p.bullets, { rows: 5, hint: 'One point per line.' })}
-        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-gold btn-sm">Save</button></div>
+        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Save</button></div>
     </form>`);
 }
 async function savePub(e, id) {
@@ -924,7 +806,7 @@ function openPost(id) {
         ${fld('Tag (optional)', 'f-tag', p.tag)}
         ${fld('Content', 'f-body', p.body, { rows: 9 })}
         ${pickerHtml()}
-        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-gold btn-sm">Publish</button></div>
+        <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Publish</button></div>
     </form>`);
     paintPicker();
 }
@@ -989,7 +871,7 @@ async function sendContact(e) {
         console.error(err);
         const mailto = `mailto:lailythuytien@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' <' + email + '>')}`;
         const el = document.getElementById('c-status');
-        el.className = 'msg-err'; el.innerHTML = 'The message could not be sent. Please try again or <a class="tlink" href="' + esc(mailto) + '">open your email app</a>.';
+        el.className = 'msg-err'; el.innerHTML = 'The message could not be sent. Please try again or <a href="' + esc(mailto) + '">open your email app</a>.';
     } finally { btn.disabled = false; btn.textContent = 'Send message'; }
 }
 
