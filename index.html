@@ -11,18 +11,18 @@
     <style>
         :root { --sans: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
         [data-theme="light"] {
-            --bg: #ffffff; --card: #ffffff; --field: #f4f6f8; --line: #e6e8eb;
+            --bg: #ffffff; --card: #ffffff; --field: #f7f7f7; --line: #e6e8eb;
             --ink: #494e52; --head: #1a4a8a; --strong: #2b2f33; --muted: #7a8087;
-            --link: #3b78b3; --red: #c62828; --hdr: #ffffff;
+            --link: #3b78b3; --red: #cc3333; --hdr: #ffffff; --shadow: rgba(0,0,0,.13);
         }
         [data-theme="dark"] {
             --bg: #17191c; --card: #1e2125; --field: #262a2f; --line: #34393f;
             --ink: #c9ced4; --head: #7fb0e8; --strong: #f1f3f5; --muted: #98a0a8;
-            --link: #6fb0ec; --red: #ff7b72; --hdr: #17191c;
+            --link: #6fb0ec; --red: #ff7b72; --hdr: #17191c; --shadow: rgba(0,0,0,.45);
         }
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 17px; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; transition: background-color .25s, color .25s; }
+        body { margin: 0; font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.65; font-size: 15.5px; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; transition: background-color .25s, color .25s; }
         h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
         ul { padding: 0; list-style: none; }
         a { color: var(--link); text-decoration: none; }
@@ -32,102 +32,121 @@
         strong { color: var(--strong); }
         .hidden { display: none !important; }
         .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-        .wrap { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0 1.25rem; }
+        .wrap { width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
         :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
         /* Header */
         .hdr { position: sticky; top: 0; z-index: 40; background: var(--hdr); border-bottom: 1px solid var(--line); }
-        .hdr-in { display: flex; align-items: center; gap: 2.5rem; height: 4.2rem; }
-        .brand { font-weight: 900; font-size: 1.3rem; letter-spacing: -.01em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+        .hdr-in { display: flex; align-items: center; gap: 2.2rem; height: 3.8rem; }
+        .brand { font-weight: 900; font-size: 1.15rem; letter-spacing: -.01em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
         .brand:hover { text-decoration: none; color: var(--strong); }
-        .nav { display: none; align-items: center; gap: 2rem; font-size: 1.05rem; flex: 1; }
+        .nav { display: none; align-items: center; gap: 1.8rem; font-size: .98rem; flex: 1; }
         .nav a { color: var(--muted); padding: .2rem 0; }
         .nav a:hover { color: var(--strong); text-decoration: none; }
         .nav a.active { color: var(--head); font-weight: 700; }
         .tools-r { display: flex; align-items: center; gap: .4rem; margin-left: auto; }
-        .gbtn { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .3rem .65rem; font-size: .78rem; color: var(--muted); }
+        .gbtn { background: none; border: 1px solid var(--line); border-radius: 4px; padding: .25rem .6rem; font-size: .74rem; color: var(--muted); }
         .gbtn:hover { color: var(--strong); border-color: var(--muted); }
-        .menu { display: inline-block; }
         .hdr.open .nav { display: flex; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .25rem 1.25rem .75rem; }
-        .hdr.open .nav a { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+        .hdr.open .nav a { padding: .7rem 0; border-bottom: 1px solid var(--line); }
         @media (min-width: 900px) { .nav { display: flex; } .menu { display: none; } }
 
-        main { flex: 1; padding: 2.5rem 0 4rem; }
+        main { flex: 1; padding: 2.2rem 0 3.5rem; }
         .page { display: none; }
         .page.on { display: block; animation: fade .3s ease-out both; }
         @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
         /* Home layout */
         .home { display: grid; gap: 2rem; }
-        @media (min-width: 860px) { .home { grid-template-columns: 17rem 1fr; gap: 3.5rem; align-items: start; } .side { position: sticky; top: 6rem; } }
-        .photo { width: 100%; max-width: 18rem; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: var(--field); }
-        .side h1 { font-size: 1.45rem; font-weight: 900; color: var(--strong); letter-spacing: -.01em; margin-top: 1.1rem; line-height: 1.25; }
-        .side .aff { margin-top: .5rem; font-size: 1.02rem; line-height: 1.5; }
-        .side .see { margin-top: .8rem; font-weight: 700; color: var(--strong); }
-        .contact { margin-top: 1.1rem; display: grid; gap: .45rem; font-size: .95rem; }
-        .contact li { display: flex; align-items: center; gap: .75rem; color: var(--ink); }
-        .contact svg { width: 1.05rem; height: 1.05rem; fill: var(--muted); flex: none; }
-        .copy { margin-top: 1.4rem; font-size: .8rem; color: var(--muted); }
+        @media (min-width: 860px) { .home { grid-template-columns: 16rem 1fr; gap: 3.2rem; align-items: start; } .side { position: sticky; top: 5.5rem; } }
+        .photo { width: 100%; max-width: 16rem; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 2px; background: var(--field); }
+        .side h1 { font-size: 1.3rem; font-weight: 900; color: var(--strong); letter-spacing: -.01em; margin-top: 1rem; line-height: 1.25; }
+        .side .aff { margin-top: .4rem; line-height: 1.5; }
+        .side .see { margin-top: .7rem; font-weight: 700; color: var(--strong); }
+        .contact { margin-top: 1rem; display: grid; gap: .4rem; font-size: .9rem; }
+        .contact li { display: flex; align-items: center; gap: .7rem; color: var(--ink); }
+        .contact svg { width: 1rem; height: 1rem; fill: var(--muted); flex: none; }
+        .copy { margin-top: 1.3rem; font-size: .76rem; color: var(--muted); }
 
-        .main-col h2, .doc h2 { font-size: 1.35rem; font-weight: 900; color: var(--head); letter-spacing: -.005em; margin: 2.2rem 0 .7rem; line-height: 1.3; }
+        .main-col h2 { font-size: 1.2rem; font-weight: 900; color: var(--head); letter-spacing: -.005em; margin: 2rem 0 .6rem; line-height: 1.3; scroll-margin-top: 5rem; }
         .main-col h2:first-child { margin-top: 0; }
-        .main-col p + p { margin-top: .9rem; text-align: left; }
-        .news { color: var(--red); font-style: italic; margin-top: 1.6rem; }
+        .main-col > p { text-align: justify; }
+        .main-col > p + p { margin-top: .8rem; }
+        .news { color: var(--red); font-style: italic; margin-top: 1.4rem; text-align: left !important; }
         .news b { font-weight: 900; }
-        .kv { display: grid; gap: .35rem; }
+        .role { color: var(--muted); margin: -.3rem 0 .8rem; }
+        .sec-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .kv { display: grid; gap: .3rem; }
         .kv div { display: grid; gap: .1rem 1rem; }
-        @media (min-width: 560px) { .kv div { grid-template-columns: 11rem 1fr; } }
+        @media (min-width: 560px) { .kv div { grid-template-columns: 9rem 1fr; } }
         .kv dt { color: var(--muted); }
         .kv dd { color: var(--strong); }
-        .stats { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: .4rem; padding: .9rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .stat b { font-size: 1.5rem; font-weight: 900; color: var(--strong); margin-right: .4rem; }
-        .stat span { font-size: .9rem; color: var(--muted); }
-        .bl { display: grid; gap: .8rem; }
-        .bl > li { position: relative; padding-left: 1.2rem; }
-        .bl > li::before { content: ''; position: absolute; left: .1rem; top: .8em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
-        .small { font-size: .9rem; color: var(--muted); }
+        .stats { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; padding: .8rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .stat b { font-size: 1.35rem; font-weight: 900; color: var(--strong); margin-right: .35rem; }
+        .stat span { font-size: .85rem; color: var(--muted); }
+        .bl { display: grid; gap: .65rem; }
+        .bl > li { position: relative; padding-left: 1.1rem; }
+        .bl > li::before { content: ''; position: absolute; left: .1rem; top: .75em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+        .small { font-size: .85rem; color: var(--muted); }
         .it { font-style: italic; }
-        .tl { display: grid; gap: .8rem; }
+        .tl { display: grid; gap: .7rem; }
         .tl li { display: grid; gap: 0 1rem; }
-        @media (min-width: 560px) { .tl li { grid-template-columns: 9.5rem 1fr; } }
+        @media (min-width: 560px) { .tl li { grid-template-columns: 9rem 1fr; } }
         .tl .when { color: var(--muted); }
         .tl strong { display: block; }
 
-        .btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 4px; font-weight: 700; font-size: .9rem; border: 1px solid var(--head); background: var(--head); color: #fff; }
+        /* Project cards (home) */
+        .pcard { margin-top: 1.6rem; }
+        .ptitle { text-align: center; font-size: 1.02rem; font-weight: 700; color: var(--strong); margin-bottom: .7rem; }
+        .card { border-radius: 1.4rem; background: var(--card); box-shadow: 0 4px 18px var(--shadow); overflow: hidden; border: 1px solid var(--line); }
+        .cover { display: block; width: 100%; padding: 0; border: 0; background: var(--card); cursor: zoom-in; }
+        .cover img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+        .thumbs { display: flex; gap: .5rem; overflow-x: auto; padding: .5rem .8rem; background: var(--card); }
+        .thumbs button { flex: none; padding: 0; border: 1px solid var(--line); background: var(--field); height: 3.6rem; cursor: zoom-in; border-radius: 4px; overflow: hidden; }
+        .thumbs img { height: 100%; width: auto; min-width: 3rem; object-fit: cover; display: block; }
+        .noimg { padding: 2rem 1rem; text-align: center; font-size: .85rem; color: var(--muted); background: var(--card); }
+        .cbody { background: var(--field); padding: 1rem 1.5rem 1.15rem; }
+
+        .btn { display: inline-block; padding: .5rem 1rem; border-radius: 4px; font-weight: 700; font-size: .86rem; border: 1px solid var(--head); background: var(--head); color: #fff; }
         .btn:hover { text-decoration: none; opacity: .88; }
         .btn:disabled { opacity: .55; cursor: not-allowed; }
         .btn-line { background: transparent; color: var(--head); }
-        .btn-sm { padding: .35rem .8rem; font-size: .82rem; }
+        .btn-sm { padding: .3rem .75rem; font-size: .8rem; }
 
         /* Doc pages */
         .doc { max-width: 52rem; }
-        .doc > h1 { font-size: 2.1rem; font-weight: 900; color: var(--strong); letter-spacing: -.02em; line-height: 1.2; }
-        .doc > .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
-        .doc .sub { margin-top: .5rem; color: var(--muted); }
-        .entries { margin-top: 1.8rem; display: grid; gap: 0; }
-        .entry { padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+        .doc > h1, .doc .row h1 { font-size: 1.8rem; font-weight: 900; color: var(--strong); letter-spacing: -.02em; line-height: 1.2; }
+        .doc .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+        .doc .sub { margin-top: .45rem; color: var(--ink); }
+        .entries { margin-top: 1.6rem; display: grid; gap: 0; }
+        .entry { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
         .entry:first-child { border-top: 1px solid var(--line); }
         .entry-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
-        .entry h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.35; color: var(--link); }
-        .entry h3 a { color: var(--link); }
-        .entry .meta { font-size: .9rem; color: var(--muted); }
-        .entry p { margin-top: .5rem; }
-        .entry .lbl { font-weight: 700; color: var(--strong); }
-        .entry ul.bl { margin-top: .8rem; }
+        .entry h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.35; color: var(--link); }
+        .entry .meta { font-size: .85rem; color: var(--muted); }
         .tag { color: var(--red); }
-        .strip { display: flex; gap: .6rem; overflow-x: auto; padding: .25rem 0 .5rem; margin-top: .9rem; }
-        .strip button { flex: none; padding: 0; border: 1px solid var(--line); background: var(--field); height: 8rem; cursor: zoom-in; border-radius: 3px; overflow: hidden; }
+        .strip { display: flex; gap: .6rem; overflow-x: auto; padding: .25rem 0 .5rem; margin-top: .8rem; }
+        .strip button { flex: none; padding: 0; border: 1px solid var(--line); background: var(--field); height: 7.5rem; cursor: zoom-in; border-radius: 3px; overflow: hidden; }
         .strip img { height: 100%; width: auto; max-width: 18rem; min-width: 6rem; object-fit: cover; display: block; }
-        .tools { display: flex; gap: .4rem; }
-        .tbtn { font-size: .75rem; border: 1px solid var(--line); background: var(--field); color: var(--strong); padding: .2rem .6rem; border-radius: 3px; }
+        .tools { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+        .tbtn { font-size: .74rem; border: 1px solid var(--line); background: var(--card); color: var(--strong); padding: .18rem .55rem; border-radius: 3px; display: inline-block; }
         .tbtn:hover { border-color: var(--link); color: var(--link); }
         .tbtn.del:hover { border-color: var(--red); color: var(--red); }
-        .post-body { margin-top: .7rem; white-space: pre-line; overflow-wrap: anywhere; }
-        .empty { padding: 2rem 0; color: var(--muted); }
+        .post-body { margin-top: .6rem; white-space: pre-line; overflow-wrap: anywhere; }
+        .empty { padding: 1.6rem 0; color: var(--muted); }
         .empty b { display: block; color: var(--strong); }
 
+        /* Publications list (academic style) */
+        .pubs { margin-top: 1.4rem; padding-left: 1.4rem; list-style: disc; display: grid; gap: 1.05rem; }
+        .pubs li { padding-left: .2rem; }
+        .pubs li::marker { color: var(--ink); }
+        .pubs a.t { text-decoration: underline; text-underline-offset: 3px; }
+        .pubs a.r, .pubs .r { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+        .pubs .st { color: var(--muted); }
+        .pubs .tools { display: inline-flex; margin-left: .5rem; vertical-align: middle; }
+
         /* Gallery */
-        .gal { margin-top: 1.8rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+        .gal { margin-top: 1.6rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
         .tile { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); background: var(--field); border-radius: 3px; }
         .tile > button.open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
         .tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s; }
@@ -135,37 +154,38 @@
         .tile .tbtn { position: absolute; top: .5rem; right: .5rem; }
 
         /* Contact form */
-        .form { display: grid; gap: 1rem; max-width: 36rem; margin-top: .8rem; }
-        .two { display: grid; gap: 1rem; }
+        .form { display: grid; gap: .9rem; max-width: 34rem; margin-top: .8rem; }
+        .two { display: grid; gap: .9rem; }
         @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
-        .lbl2 { display: block; font-size: .85rem; font-weight: 700; color: var(--strong); margin-bottom: .3rem; }
-        .field { width: 100%; background: var(--card); border: 1px solid var(--line); color: var(--strong); border-radius: 4px; padding: .6rem .8rem; font: inherit; font-size: 16px; outline: none; transition: border-color .2s; }
+        .lbl2 { display: block; font-size: .8rem; font-weight: 700; color: var(--strong); margin-bottom: .25rem; }
+        .field { width: 100%; background: var(--card); border: 1px solid var(--line); color: var(--strong); border-radius: 4px; padding: .55rem .75rem; font: inherit; font-size: 16px; outline: none; transition: border-color .2s; }
+        @media (min-width: 768px) { .field { font-size: .92rem; } }
         .field:focus { border-color: var(--link); }
         .field::placeholder { color: var(--muted); opacity: .7; }
         textarea.field { resize: vertical; line-height: 1.6; }
         .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-        .msg-ok { border-left: 3px solid #2e9e6b; background: var(--field); padding: .6rem 1rem; font-size: .9rem; }
-        .msg-err { border-left: 3px solid var(--red); background: var(--field); padding: .6rem 1rem; font-size: .9rem; }
+        .msg-ok { border-left: 3px solid #2e9e6b; background: var(--field); padding: .55rem .9rem; font-size: .88rem; }
+        .msg-err { border-left: 3px solid var(--red); background: var(--field); padding: .55rem .9rem; font-size: .88rem; }
 
-        footer { border-top: 1px solid var(--line); padding: 1.5rem 0; font-size: .85rem; color: var(--muted); }
+        footer { border-top: 1px solid var(--line); padding: 1.3rem 0; font-size: .8rem; color: var(--muted); }
         .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
         /* Modal / lightbox / toast */
         .modal { position: fixed; inset: 0; z-index: 60; background: rgba(15,17,20,.6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
-        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--head); border-radius: 4px; width: 100%; max-width: 36rem; max-height: 92vh; overflow-y: auto; padding: 1.5rem; }
-        .mbox.sm { max-width: 24rem; }
-        .mbox h3 { font-size: 1.25rem; font-weight: 900; color: var(--strong); margin-bottom: 1rem; }
-        .mbox form { display: grid; gap: 1rem; }
-        .actions { display: flex; justify-content: flex-end; gap: .6rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-        .hint { font-size: .78rem; color: var(--muted); }
-        .filein { font-size: .85rem; color: var(--muted); width: 100%; }
+        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--head); border-radius: 4px; width: 100%; max-width: 34rem; max-height: 92vh; overflow-y: auto; padding: 1.4rem; }
+        .mbox.sm { max-width: 23rem; }
+        .mbox h3 { font-size: 1.15rem; font-weight: 900; color: var(--strong); margin-bottom: .9rem; }
+        .mbox form { display: grid; gap: .9rem; }
+        .actions { display: flex; justify-content: flex-end; gap: .6rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+        .hint { font-size: .75rem; color: var(--muted); }
+        .filein { font-size: .82rem; color: var(--muted); width: 100%; }
         .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .6rem; }
         .pk { border: 1px solid var(--line); background: var(--field); border-radius: 3px; overflow: hidden; }
         .pk .ph { position: relative; aspect-ratio: 4 / 3; }
         .pk .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .pk .cv { position: absolute; left: 0; top: 0; background: var(--head); color: #fff; font-size: .6rem; font-weight: 700; padding: .1rem .4rem; }
         .pk .ctl { display: flex; justify-content: space-between; padding: .2rem .3rem; }
-        .pk .ctl button { border: 0; background: none; font-size: .78rem; font-weight: 700; color: var(--strong); padding: .1rem .3rem; }
+        .pk .ctl button { border: 0; background: none; font-size: .76rem; font-weight: 700; color: var(--strong); padding: .1rem .3rem; }
         .pk .ctl button:hover { color: var(--link); }
         .lb { position: fixed; inset: 0; z-index: 70; background: rgba(9,9,11,.95); display: flex; align-items: center; justify-content: center; padding: 3.5rem .75rem; }
         @media (min-width: 640px) { .lb { padding: 3.5rem 4.5rem; } }
@@ -173,7 +193,7 @@
         .lb button { position: absolute; width: 2.6rem; height: 2.6rem; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; font-size: 1.4rem; line-height: 1; border-radius: 4px; }
         .lb button:hover { background: rgba(255,255,255,.2); }
         #lb-count { position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); color: #fff; font-size: .8rem; }
-        #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--strong); color: var(--bg); padding: .6rem 1.1rem; font-size: .88rem; font-weight: 700; border-radius: 4px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; max-width: calc(100vw - 2rem); }
+        #toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 1rem); background: var(--strong); color: var(--bg); padding: .55rem 1rem; font-size: .85rem; font-weight: 700; border-radius: 4px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 90; max-width: calc(100vw - 2rem); }
         #toast.show { opacity: 1; transform: translate(-50%, 0); }
         @media (prefers-reduced-motion: reduce) { .page.on { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
     </style>
@@ -184,7 +204,6 @@
         <div class="wrap hdr-in">
             <a class="brand" href="#home">Lai Ly Thuy Tien</a>
             <nav class="nav" id="nav" aria-label="Main navigation">
-                <a href="#projects" data-nav="projects">Projects</a>
                 <a href="#publications" data-nav="publications">Publications</a>
                 <a href="#posts" data-nav="posts">Posts</a>
                 <a href="#gallery" data-nav="gallery">My Art Gallery</a>
@@ -204,7 +223,7 @@
         <section class="page" id="page-home">
             <div class="home">
                 <aside class="side">
-                    <img class="photo" src="fairy.jpg" alt="Lai Ly Thuy Tien" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f4f6f8/7a8087?text=LL'">
+                    <img class="photo" src="fairy.jpg" alt="Lai Ly Thuy Tien" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f7f7f7/7a8087?text=LL'">
                     <h1>Lai Ly Thuy Tien</h1>
                     <p class="aff">High School Student<br>Experimental High School HCMUE<br>Advanced International Program</p>
                     <p class="see">See <a href="#projects">projects</a> and <a href="#publications">publications</a>.</p>
@@ -231,22 +250,28 @@
                         <li><strong>Environment &amp; Interdisciplinary Research:</strong> applying vision and learning methods to agriculture and environmental problems, and connecting them with other fields.</li>
                     </ul>
 
+                    <div class="sec-row">
+                        <div>
+                            <h2 id="projects-sec">STEM Club Web Platforms &amp; Systems</h2>
+                            <p class="role">Founder &amp; Lead Developer</p>
+                        </div>
+                        <div id="projects-admin"></div>
+                    </div>
+                    <p>To resolve daily bottlenecks for our 48-member STEM Club, I built two web platforms that replaced manual tracking and scattered posts.</p>
+                    <div id="projects-list"></div>
+                    <p style="margin-top:1.6rem">Building both systems taught me that good software starts with real frustration – making internal operations effortless while turning our club's resources into free, open knowledge for anyone to learn.</p>
+
                     <h2>At a Glance</h2>
                     <div class="stats">
                         <div class="stat"><b>1</b><span>Scopus-indexed paper (accepted)</span></div>
                         <div class="stat"><b>200+</b><span>Lab tools digitized</span></div>
                         <div class="stat"><b>48</b><span>STEM Club members served</span></div>
-                        <div class="stat"><b>480+</b><span>Visits to the club website</span></div>
+                        <div class="stat"><b>430+</b><span>Visits to the club website</span></div>
                     </div>
-                    <dl class="kv" style="margin-top:1.1rem">
+                    <dl class="kv" style="margin-top:1rem">
                         <div><dt>Languages</dt><dd>Vietnamese (Native), English, Mandarin Chinese</dd></div>
                         <div><dt>Interests</dt><dd>Chess, Swimming</dd></div>
                     </dl>
-
-                    <h2>Selected Projects</h2>
-                    <p class="small" id="build-intro" style="margin-bottom:.8rem">Built for a 48-member STEM Club to replace manual tracking and scattered posts with practical tools.</p>
-                    <ul class="bl" id="build-list"></ul>
-                    <p style="margin-top:.9rem"><a href="#projects">Read the details: why each tool exists and what changed &rarr;</a></p>
 
                     <h2>Skills &amp; Tools</h2>
                     <ul class="bl">
@@ -277,24 +302,10 @@
                         <div id="c-status" class="hidden" role="status"></div>
                         <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
                             <button class="btn" id="c-btn" type="submit">Send message</button>
-                            <a href="mailto:lailythuytien@gmail.com" style="font-size:.88rem">Or open your email app</a>
+                            <a href="mailto:lailythuytien@gmail.com" style="font-size:.85rem">Or open your email app</a>
                         </div>
                     </form>
                 </div>
-            </div>
-        </section>
-
-        <!-- PROJECTS -->
-        <section class="page" id="page-projects">
-            <div class="doc">
-                <div class="row">
-                    <div>
-                        <h1>Projects</h1>
-                        <p class="sub">What I built, why it was needed, and what changed because of it.</p>
-                    </div>
-                    <div id="projects-admin"></div>
-                </div>
-                <div class="entries" id="projects-list"></div>
             </div>
         </section>
 
@@ -304,11 +315,11 @@
                 <div class="row">
                     <div>
                         <h1>Publications</h1>
-                        <p class="sub">Peer-reviewed conference papers and international research work.</p>
+                        <p class="sub">For the latest updates, see <a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
                     </div>
                     <div id="pubs-admin"></div>
                 </div>
-                <div class="entries" id="pubs-list"></div>
+                <div id="pubs-list"></div>
             </div>
         </section>
 
@@ -382,40 +393,28 @@ const DEFAULTS = {
             id: "p-inventory",
             title: "Lab Inventory System",
             url: "https://ththstem.github.io/STEM_THTHDHSP_QUANLYDUNGCU.github.io/",
-            period: "2025 – Present",
-            role: "Founder & Lead Developer",
-            summary: "Digitized 200+ lab tools with Firebase Realtime Database so members can check availability and log loans independently.",
-            stack: "HTML5 · CSS3 · JavaScript (ES6+) · Firebase",
-            why: "Lab equipment loans were tracked manually, so members could not see what was available and records were easy to lose.",
-            impact: "200+ tools are now digitized. Members check availability and log loans on their own, without waiting for an officer.",
-            details: "Applied Firebase Security Rules and domain authorization.\nDeployed via GitHub Pages and Firebase Hosting.",
+            summary: "A custom Lab Inventory System that digitized over 200 lab tools, letting members check availability and log loans independently instead of relying on one manager's notes.",
             images: []
         },
         {
             id: "p-website",
             title: "STEM Club Official Website",
             url: "https://ththstem.github.io/STEM_THTHDHSP_PAGE/#home",
-            period: "2025 – Present",
-            role: "Founder & Lead Developer",
-            summary: "Central hub for activities and member-written STEM tutorials. 30 minutes → a few clicks, >480 visits.",
-            stack: "HTML5 · CSS3 · JavaScript (ES6+) · Firebase",
-            why: "Club activities and member-written STEM tutorials were scattered across separate posts, which made them hard to find.",
-            impact: "Finding club information went from 30 minutes to a few clicks, and the site has received more than 480 visits.",
-            details: "Applied Firebase Security Rules and domain authorization.\nDeployed via GitHub Pages and Firebase Hosting.",
+            summary: "The club's official website, organizing activities and member-written STEM tutorials. It cut club discovery from 30 minutes of scrolling Facebook to just a few clicks and drew over 430 visits.",
             images: []
         }
     ],
     publications: [
         {
             id: "pub-yolo",
+            authors: "Quang-Anh Nguyen-Duc, Dinh-Thai Kim, Phuong Vu Ha, Lai Ly Thuy Tien, and Tue Dang Vo",
             title: "An Explainable YOLOv9 Framework for Strawberry Disease Detection",
-            authors: "Quang-Anh Nguyen-Duc, Dinh-Thai Kim, Phuong Vu Ha, Lai Ly Thuy Tien, Tue Dang Vo",
-            venue: "The Eighth International Conference on Artificial Intelligence and Computational Intelligence (AICI 2027)",
-            status: "Scopus-indexed · Accepted",
-            presented: "Will be presented on January 2027",
-            note: "Mentee, Fulbright 2025 STEM Mentorship Program",
-            metrics: "mAP@50: 80.3%\nPrecision: 85.6%\nRecall: 86.7%",
-            bullets: "Extended the VNStr dataset for object detection by annotating 1,614 bounding boxes across 1,000 images covering 5 disease classes.\nEvaluated YOLOv9c alongside baseline architectures (YOLOv8, RT-DETR, Faster R-CNN, ResNet101); integrated Grad-CAM for model interpretability and developed an interactive Gradio web prototype."
+            url: "",
+            venue: "The Eighth International Conference on Artificial Intelligence and Computational Intelligence (AICI)",
+            year: "2027",
+            status: "Accepted · Scopus-indexed",
+            demo: "",
+            code: ""
         }
     ],
     posts: [],
@@ -506,23 +505,24 @@ function showModal(html, small) {
 function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('mbox').innerHTML = ''; }
 
 /* ================= ROUTING ================= */
-const ROUTES = ['home', 'projects', 'publications', 'posts', 'gallery'];
+const ROUTES = ['home', 'publications', 'posts', 'gallery'];
 function route() {
     let h = (location.hash || '#home').replace('#', '');
-    const wantContact = h === 'contact';
-    if (wantContact) h = 'home';
+    let target = null;
+    if (h === 'contact') { target = 'contact-sec'; h = 'home'; }
+    else if (h === 'projects') { target = 'projects-sec'; h = 'home'; }
     if (!ROUTES.includes(h)) h = 'home';
     ROUTES.forEach(r => document.getElementById('page-' + r).classList.toggle('on', r === h));
     document.querySelectorAll('.nav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === h));
     document.getElementById('hdr').classList.remove('open');
     document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
-    if (wantContact) setTimeout(() => document.getElementById('contact-sec').scrollIntoView({ behavior: 'smooth' }), 30);
+    if (target) setTimeout(() => document.getElementById(target).scrollIntoView({ behavior: 'smooth' }), 30);
     else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 
 /* ================= RENDER ================= */
-function renderAll() { renderBuild(); renderProjects(); renderPubs(); renderPosts(); renderGallery(); renderAdminBits(); }
+function renderAll() { renderProjects(); renderPubs(); renderPosts(); renderGallery(); renderAdminBits(); }
 function renderAdminBits() {
     document.getElementById('chat-btn').textContent = isAdmin ? 'Bye bye' : 'Funny chat';
     document.getElementById('projects-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openProject('')">Add project</button>` : '';
@@ -539,60 +539,52 @@ function stripHtml(kind, id, imgs) {
     return `<div class="strip">${imgs.map((s, i) => `<button type="button" onclick="openLb('${kind}','${id}',${i})" aria-label="Open image ${i + 1}"><img src="${esc(s)}" alt="" loading="lazy" onerror="this.parentNode.style.display='none'"></button>`).join('')}</div>`;
 }
 
-function renderBuild() {
-    const list = data.projects;
-    document.getElementById('build-list').innerHTML = list.length ? list.map(p => {
-        const href = safeHref(p.url);
-        return `<li>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer"><strong style="color:inherit">${esc(p.title)}</strong></a>` : `<strong>${esc(p.title)}</strong>`}. ${esc(p.summary)}${p.stack ? `<br><span class="small it">${esc(p.stack)}</span>` : ''}</li>`;
-    }).join('') : `<li class="empty">No projects yet.</li>`;
-}
-
 function renderProjects() {
     const el = document.getElementById('projects-list');
     el.innerHTML = data.projects.length ? data.projects.map(p => {
         const id = sid(p.id), href = safeHref(p.url);
         const imgs = asArray(p.images).map(safeImg).filter(Boolean);
-        const det = lines(p.details);
-        return `<article class="entry">
-            <div class="entry-head">
-                <div>
-                    <h3>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : esc(p.title)}</h3>
-                    <p class="meta" style="margin-top:.2rem">${esc([p.period, p.role].filter(Boolean).join(' · '))}</p>
+        const cover = imgs.length
+            ? `<button type="button" class="cover" onclick="openLb('proj','${id}',0)" aria-label="Open image"><img src="${esc(imgs[0])}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentNode.style.display='none'"></button>`
+            : (isAdmin ? `<div class="noimg">No screenshot yet. Use “Add image” below.</div>` : '');
+        const thumbs = imgs.length > 1
+            ? `<div class="thumbs">${imgs.map((s, i) => `<button type="button" onclick="openLb('proj','${id}',${i})" aria-label="Open image ${i + 1}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join('')}</div>` : '';
+        const admin = isAdmin ? `<div class="tools" style="margin-top:.8rem">
+                <label class="tbtn" style="cursor:pointer">Add image<input type="file" accept="image/*" multiple class="sr-only" onchange="addProjImages(event,'${id}')"></label>
+                <button type="button" class="tbtn" onclick="openProject('${id}')">Edit</button>
+                <button type="button" class="tbtn del" onclick="delProject('${id}')">Delete</button>
+            </div>` : '';
+        return `<div class="pcard">
+            <h3 class="ptitle">${esc(p.title)}</h3>
+            <div class="card">
+                ${cover}${thumbs}
+                <div class="cbody">
+                    <ul class="bl">
+                        ${p.summary ? `<li>${esc(p.summary)}</li>` : ''}
+                        ${href ? `<li>[<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">Open website</a>]</li>` : ''}
+                    </ul>
+                    ${admin}
                 </div>
-                ${adminTools('openProject', 'delProject', id)}
             </div>
-            ${p.summary ? `<p>${esc(p.summary)}</p>` : ''}
-            ${p.why ? `<p><span class="lbl">Why it was built.</span> ${esc(p.why)}</p>` : ''}
-            ${p.impact ? `<p><span class="lbl">Impact.</span> ${esc(p.impact)}</p>` : ''}
-            ${det.length ? `<ul class="bl">${det.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-            ${p.stack ? `<p class="small it">${esc(p.stack)}</p>` : ''}
-            ${stripHtml('proj', id, imgs)}
-            ${href ? `<p>[<a class="tag" href="${esc(href)}" target="_blank" rel="noopener noreferrer">demo</a>]</p>` : ''}
-        </article>`;
+        </div>`;
     }).join('') : `<p class="empty"><b>No projects yet</b></p>`;
 }
 
 function renderPubs() {
     const el = document.getElementById('pubs-list');
-    el.innerHTML = data.publications.length ? data.publications.map(p => {
+    el.innerHTML = data.publications.length ? `<ul class="pubs">${data.publications.map(p => {
         const id = sid(p.id);
-        const metrics = lines(p.metrics).map(l => { const i = l.lastIndexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : null; }).filter(Boolean);
-        const bl = lines(p.bullets);
-        const authors = esc(p.authors).replace('Lai Ly Thuy Tien', '<strong>Lai Ly Thuy Tien</strong>');
-        const badges = [p.status, p.presented].filter(Boolean).map(esc).join(' · ');
-        return `<article class="entry">
-            <div class="entry-head">
-                <h3>${esc(p.title)}</h3>
-                ${adminTools('openPub', 'delPub', id)}
-            </div>
-            ${p.authors ? `<p>${authors}</p>` : ''}
-            ${p.venue ? `<p class="it">${esc(p.venue)}</p>` : ''}
-            ${badges ? `<p><span class="tag">${badges}</span></p>` : ''}
-            ${p.note ? `<p class="small">${esc(p.note)}</p>` : ''}
-            ${metrics.length ? `<p><span class="lbl">Results.</span> ${metrics.map(m => `${esc(m[0])} <strong>${esc(m[1])}</strong>`).join(' · ')}</p>` : ''}
-            ${bl.length ? `<ul class="bl">${bl.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : ''}
-        </article>`;
-    }).join('') : `<p class="empty"><b>No publications yet</b></p>`;
+        const authors = esc(p.authors).replace(/Lai Ly Thuy Tien|Lại Lý Thủy Tiên/gi, m => `<strong>${m}</strong>`);
+        const href = safeHref(p.url);
+        const title = href ? `<a class="t" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>` : `<span style="color:var(--link)">${esc(p.title)}</span>`;
+        const venue = p.venue ? `, in <i>${esc(p.venue)}</i>` : '';
+        const year = p.year ? `, ${esc(p.year)}` : '';
+        const demo = safeHref(p.demo), code = safeHref(p.code);
+        const links = (p.status ? ` <span class="st">[${esc(p.status)}]</span>` : '')
+            + (demo ? ` [<a class="r" href="${esc(demo)}" target="_blank" rel="noopener noreferrer">demo</a>]` : '')
+            + (code ? ` [<a class="r" href="${esc(code)}" target="_blank" rel="noopener noreferrer">code</a>]` : '');
+        return `<li>${authors ? authors + ', ' : ''}${title}${venue}${year}.${links}${adminTools('openPub', 'delPub', id)}</li>`;
+    }).join('')}</ul>` : `<p class="empty"><b>No publications yet</b></p>`;
 }
 
 function renderPosts() {
@@ -619,7 +611,7 @@ function renderGallery() {
     el.innerHTML = data.gallery.length ? data.gallery.map((g, i) => `
         <div class="tile">
             <button type="button" class="open" onclick="openLb('gal','${sid(g.id)}',${i})" aria-label="Open artwork ${i + 1}">
-                <img src="${esc(safeImg(g.src))}" alt="Artwork ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/f4f6f8/7a8087?text=Artwork+${i + 1}'">
+                <img src="${esc(safeImg(g.src))}" alt="Artwork ${i + 1}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/600x600/f7f7f7/7a8087?text=Artwork+${i + 1}'">
             </button>
             ${isAdmin ? `<button type="button" class="tbtn del" onclick="delGallery('${sid(g.id)}')">Delete</button>` : ''}
         </div>`).join('') : `<div class="empty" style="grid-column:1/-1"><b>The gallery is empty</b></div>`;
@@ -675,7 +667,7 @@ function compress(file, max = 1400, q = 0.82) {
 }
 let editImgs = [];
 function pickerHtml() {
-    return `<div><label class="lbl2">Images</label>
+    return `<div><label class="lbl2">Website screenshots</label>
         <input type="file" accept="image/*" multiple class="filein" onchange="pickImages(event)">
         <p class="hint" id="pk-status">The first image is the cover. Use ‹ › or "First" to reorder.</p>
         <div class="pk-grid" id="pk-grid"></div></div>`;
@@ -711,20 +703,26 @@ function chatBtn() {
         <p class="hint" style="margin:-.5rem 0 1rem">chat whatever you want</p>
         <form onsubmit="doLogin(event)">
             <input class="field" id="pin" type="password" required autocomplete="off" placeholder="Say something...">
+            <div id="pin-msg" class="hidden" role="status"></div>
             <div class="actions">
-                <button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button>
+                <button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Close</button>
                 <button type="submit" class="btn btn-sm">Send</button>
             </div>
         </form>`, true);
     setTimeout(() => { const p = document.getElementById('pin'); if (p) p.focus(); }, 30);
 }
+function secretMsg() {
+    const inp = document.getElementById('pin'), el = document.getElementById('pin-msg');
+    if (inp) { inp.value = ''; inp.focus(); }
+    if (el) { el.className = 'msg-ok'; el.textContent = 'Your secret message has been sent. I will read it when the stars align. Thank you for stopping by!'; }
+}
 async function doLogin(e) {
     e.preventDefault();
     const v = document.getElementById('pin').value.trim();
     let h = '';
-    try { h = await sha256(v); } catch (err) { toast('Thank you!'); return; }
+    try { h = await sha256(v); } catch (err) { secretMsg(); return; }
     if (ADMIN_HASHES.includes(h)) { isAdmin = true; closeModal(); renderAll(); }
-    else { document.getElementById('pin').value = ''; toast('Thank you!'); }
+    else secretMsg();
 }
 
 /* ================= ADMIN: projects ================= */
@@ -742,12 +740,7 @@ function openProject(id) {
     <form onsubmit="saveProject(event,'${id}')">
         ${fld('Title', 'f-title', p.title, { req: true })}
         ${fld('Link (https://...)', 'f-url', p.url)}
-        <div class="two">${fld('Period', 'f-period', p.period)}${fld('Role', 'f-role', p.role)}</div>
-        ${fld('Summary (shown in the Selected Projects list)', 'f-summary', p.summary, { rows: 3 })}
-        ${fld('Stack', 'f-stack', p.stack, { hint: 'Example: HTML5 · CSS3 · JavaScript (ES6+) · Firebase' })}
-        ${fld('Why it was built', 'f-why', p.why, { rows: 3 })}
-        ${fld('Impact', 'f-impact', p.impact, { rows: 3 })}
-        ${fld('Extra details', 'f-details', p.details, { rows: 3, hint: 'One point per line.' })}
+        ${fld('Short description', 'f-summary', p.summary, { rows: 4, hint: 'Keep it to one or two sentences.' })}
         ${pickerHtml()}
         <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Save</button></div>
     </form>`);
@@ -758,10 +751,18 @@ async function saveProject(e, id) {
     const g = k => document.getElementById(k).value.trim();
     const url = g('f-url');
     if (url && !safeHref(url)) { toast('The link must start with https://'); return; }
-    const obj = { id: id || newId(), title: g('f-title'), url, period: g('f-period'), role: g('f-role'), summary: g('f-summary'), stack: g('f-stack'), why: g('f-why'), impact: g('f-impact'), details: g('f-details'), images: editImgs.slice() };
+    const obj = { id: id || newId(), title: g('f-title'), url, summary: g('f-summary'), images: editImgs.slice() };
     const i = data.projects.findIndex(x => sid(x.id) === id);
     if (id && i > -1) data.projects[i] = obj; else data.projects.push(obj);
     closeModal(); renderAll(); if (await persist()) toast('Saved');
+}
+async function addProjImages(ev, id) {
+    const files = Array.from(ev.target.files || []); if (!files.length) return;
+    const p = data.projects.find(x => sid(x.id) === id); if (!p) return;
+    toast('Processing images...');
+    p.images = asArray(p.images);
+    for (const f of files) { try { p.images.push(await compress(f)); } catch (e) { console.error(e); } }
+    ev.target.value = ''; renderAll(); if (await persist()) toast('Saved');
 }
 async function delProject(id) {
     if (!confirm('Delete this project?')) return;
@@ -771,22 +772,24 @@ async function delProject(id) {
 /* ================= ADMIN: publications ================= */
 function openPub(id) {
     const p = id ? (data.publications.find(x => sid(x.id) === id) || {}) : {};
+    const yr = p.year || ((String(p.venue || '').match(/\b(20\d\d)\b/) || [])[1] || '');
     showModal(`<h3>${id ? 'Edit publication' : 'Add publication'}</h3>
     <form onsubmit="savePub(event,'${id}')">
+        ${fld('Authors', 'f-authors', p.authors, { rows: 2, hint: 'Separated by commas, with "and" before the last author. Your name is bolded automatically.' })}
         ${fld('Title', 'f-title', p.title, { req: true })}
-        ${fld('Authors', 'f-authors', p.authors, { rows: 2, hint: 'Separated by commas. Your name is shown in bold automatically.' })}
-        ${fld('Venue', 'f-venue', p.venue, { rows: 2 })}
-        <div class="two">${fld('Status', 'f-status', p.status)}${fld('Presentation', 'f-presented', p.presented)}</div>
-        ${fld('Note', 'f-note', p.note)}
-        ${fld('Metrics', 'f-metrics', p.metrics, { rows: 3, hint: 'One per line, as "Label: value". Example: mAP@50: 80.3%' })}
-        ${fld('Contributions', 'f-bullets', p.bullets, { rows: 5, hint: 'One point per line.' })}
+        ${fld('Title link (optional, https://...)', 'f-url', p.url)}
+        ${fld('Venue (shown in italics)', 'f-venue', p.venue, { rows: 2 })}
+        <div class="two">${fld('Year', 'f-year', yr)}${fld('Status tag (optional)', 'f-status', p.status)}</div>
+        <div class="two">${fld('Demo link (optional)', 'f-demo', p.demo)}${fld('Code link (optional)', 'f-code', p.code)}</div>
         <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Save</button></div>
     </form>`);
 }
 async function savePub(e, id) {
     e.preventDefault();
     const g = k => document.getElementById(k).value.trim();
-    const obj = { id: id || newId(), title: g('f-title'), authors: g('f-authors'), venue: g('f-venue'), status: g('f-status'), presented: g('f-presented'), note: g('f-note'), metrics: g('f-metrics'), bullets: g('f-bullets') };
+    const links = { url: g('f-url'), demo: g('f-demo'), code: g('f-code') };
+    for (const k in links) { if (links[k] && !safeHref(links[k])) { toast('Links must start with https://'); return; } }
+    const obj = { id: id || newId(), authors: g('f-authors'), title: g('f-title'), url: links.url, venue: g('f-venue'), year: g('f-year'), status: g('f-status'), demo: links.demo, code: links.code };
     const i = data.publications.findIndex(x => sid(x.id) === id);
     if (id && i > -1) data.publications[i] = obj; else data.publications.push(obj);
     closeModal(); renderAll(); if (await persist()) toast('Saved');
@@ -805,7 +808,7 @@ function openPost(id) {
         ${fld('Title', 'f-title', p.title, { req: true })}
         ${fld('Tag (optional)', 'f-tag', p.tag)}
         ${fld('Content', 'f-body', p.body, { rows: 9 })}
-        ${pickerHtml()}
+        ${pickerHtml().replace('Website screenshots', 'Images')}
         <div class="actions"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Publish</button></div>
     </form>`);
     paintPicker();
