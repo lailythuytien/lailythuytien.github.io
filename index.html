@@ -56,6 +56,13 @@
         .page.on { display: block; animation: fade .3s ease-out both; }
         @keyframes fade { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
+        /* Admin edit slots */
+        .edslot { display: inline-flex; flex-wrap: wrap; gap: .4rem; margin-left: .7rem; vertical-align: middle; }
+        .edslot:empty { display: none; }
+        .edslot .tbtn { font-weight: 400; font-style: normal; letter-spacing: 0; text-transform: none; font-size: .72rem; line-height: 1.4; }
+        .edslot.blk { display: flex; margin: .6rem 0 0; }
+        .newsrow .edslot { display: flex; margin: .3rem 0 0; }
+
         /* Home layout */
         .home { display: grid; gap: 2rem; }
         @media (min-width: 860px) { .home { grid-template-columns: 16rem 1fr; gap: 3.2rem; align-items: start; } .side { position: sticky; top: 5.5rem; } }
@@ -69,13 +76,14 @@
         .copy { margin-top: 1.3rem; font-size: .76rem; color: var(--muted); }
 
         .main-col h2 { font-size: 1.2rem; font-weight: 900; color: var(--head); letter-spacing: -.005em; margin: 2rem 0 .6rem; line-height: 1.3; scroll-margin-top: 5rem; }
-        .main-col h2:first-child { margin-top: 0; }
-        .main-col > p { text-align: justify; }
-        .main-col > p + p { margin-top: .8rem; }
-        .news { color: var(--red); font-style: italic; margin-top: 1.4rem; text-align: left !important; }
-        .news b { font-weight: 900; }
-        .role { color: var(--muted); margin: -.3rem 0 .8rem; }
-        .sec-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .main-col h2.first { margin-top: 0; }
+        .jt { text-align: justify; }
+        .jt + .jt { margin-top: .8rem; }
+        .news { color: var(--red); font-style: italic; margin-top: 1.2rem; }
+        .news strong { color: inherit; font-weight: 900; }
+        .role { color: var(--muted); margin: -.2rem 0 .8rem; }
+        .sec-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+        .sec-row h2 { margin: 0 0 .6rem; }
         .kv { display: grid; gap: .3rem; }
         .kv div { display: grid; gap: .1rem 1rem; }
         @media (min-width: 560px) { .kv div { grid-template-columns: 9rem 1fr; } }
@@ -88,12 +96,11 @@
         .bl > li { position: relative; padding-left: 1.1rem; }
         .bl > li::before { content: ''; position: absolute; left: .1rem; top: .75em; width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
         .small { font-size: .85rem; color: var(--muted); }
-        .it { font-style: italic; }
         .tl { display: grid; gap: .7rem; }
         .tl li { display: grid; gap: 0 1rem; }
         @media (min-width: 560px) { .tl li { grid-template-columns: 9rem 1fr; } }
         .tl .when { color: var(--muted); }
-        .tl strong { display: block; }
+        .tl .tt { display: block; font-weight: 700; color: var(--strong); }
 
         /* Project cards (home) */
         .pcard { margin-top: 1.6rem; }
@@ -115,7 +122,7 @@
 
         /* Doc pages */
         .doc { max-width: 52rem; }
-        .doc > h1, .doc .row h1 { font-size: 1.8rem; font-weight: 900; color: var(--strong); letter-spacing: -.02em; line-height: 1.2; }
+        .doc .row h1 { font-size: 1.8rem; font-weight: 900; color: var(--strong); letter-spacing: -.02em; line-height: 1.2; }
         .doc .row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
         .doc .sub { margin-top: .45rem; color: var(--ink); }
         .entries { margin-top: 1.6rem; display: grid; gap: 0; }
@@ -172,12 +179,12 @@
 
         /* Modal / lightbox / toast */
         .modal { position: fixed; inset: 0; z-index: 60; background: rgba(15,17,20,.6); display: flex; align-items: center; justify-content: center; padding: 1rem; }
-        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--head); border-radius: 4px; width: 100%; max-width: 34rem; max-height: 92vh; overflow-y: auto; padding: 1.4rem; }
+        .mbox { background: var(--card); color: var(--ink); border: 1px solid var(--line); border-top: 3px solid var(--head); border-radius: 4px; width: 100%; max-width: 36rem; max-height: 92vh; overflow-y: auto; padding: 1.4rem; }
         .mbox.sm { max-width: 23rem; }
         .mbox h3 { font-size: 1.15rem; font-weight: 900; color: var(--strong); margin-bottom: .9rem; }
         .mbox form { display: grid; gap: .9rem; }
         .actions { display: flex; justify-content: flex-end; gap: .6rem; padding-top: .9rem; border-top: 1px solid var(--line); }
-        .hint { font-size: .75rem; color: var(--muted); }
+        .hint { font-size: .75rem; color: var(--muted); margin-top: .25rem; }
         .filein { font-size: .82rem; color: var(--muted); width: 100%; }
         .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .6rem; }
         .pk { border: 1px solid var(--line); background: var(--field); border-radius: 3px; overflow: hidden; }
@@ -202,7 +209,7 @@
 
     <header class="hdr" id="hdr">
         <div class="wrap hdr-in">
-            <a class="brand" href="#home">Lai Ly Thuy Tien</a>
+            <a class="brand" id="b-brand" href="#home">Lai Ly Thuy Tien</a>
             <nav class="nav" id="nav" aria-label="Main navigation">
                 <a href="#publications" data-nav="publications">Publications</a>
                 <a href="#posts" data-nav="posts">Posts</a>
@@ -223,74 +230,52 @@
         <section class="page" id="page-home">
             <div class="home">
                 <aside class="side">
-                    <img class="photo" src="fairy.jpg" alt="Lai Ly Thuy Tien" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f7f7f7/7a8087?text=LL'">
-                    <h1>Lai Ly Thuy Tien</h1>
-                    <p class="aff">High School Student<br>Experimental High School HCMUE<br>Advanced International Program</p>
-                    <p class="see">See <a href="#projects">projects</a> and <a href="#publications">publications</a>.</p>
+                    <img class="photo" id="s-photo" src="fairy.jpg" alt="" onerror="this.onerror=null;this.src='https://placehold.co/600x750/f7f7f7/7a8087?text=LL'">
+                    <div class="edslot blk" data-sec="side"></div>
+                    <h1 id="s-name"></h1>
+                    <p class="aff" id="s-aff"></p>
+                    <p class="see" id="s-see"></p>
                     <ul class="contact">
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Ho Chi Minh City, Vietnam</span></li>
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a href="mailto:lailythuytien@gmail.com">lailythuytien@gmail.com</a></li>
-                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer">lailythuytien</a></li>
+                        <li id="li-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="s-loc"></span></li>
+                        <li id="li-email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><a id="s-email" href="#"></a></li>
+                        <li id="li-gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><a id="s-gh" href="#" target="_blank" rel="noopener noreferrer"></a></li>
                         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9z"/></svg><a href="LaiLyThuyTien_CV.pdf" target="_blank" rel="noopener noreferrer">Resume / CV (PDF)</a></li>
                     </ul>
-                    <p class="copy">© 2026 Lai Ly Thuy Tien</p>
+                    <p class="copy" id="s-copy"></p>
                 </aside>
 
                 <div class="main-col">
-                    <h2>About Me</h2>
-                    <p>I am a high school senior based in Ho Chi Minh City, Vietnam, studying in the Advanced International Program at Experimental High School HCMUE with a specialization in Mathematics, Physics and English. I am deeply passionate about Computer Vision, Machine Learning, and their transformative applications in <a href="#publications">Biomedical AI &amp; Healthcare</a>, which is my main area of interest, as well as in environmental science.</p>
-                    <p>I aim to pursue research and applications that cross disciplinary boundaries, using AI as a tool to solve real problems in health and the environment. I intend to study Computer Science &amp; Artificial Intelligence at university. Outside of academics, I enjoy chess, swimming and drawing.</p>
+                    <h2 class="first"><span id="h-about"></span><span class="edslot" data-sec="about"></span></h2>
+                    <div id="about-body"></div>
 
-                    <p class="news"><b>News:</b> Our paper on explainable YOLOv9 for strawberry disease detection was accepted at AICI 2027 (Scopus-indexed), and will be presented in January 2027.</p>
+                    <div class="newsrow"><p class="news" id="news"></p><div class="edslot" data-sec="news"></div></div>
 
-                    <h2>Research Interest</h2>
-                    <ul class="bl">
-                        <li><strong>Computer Vision &amp; Machine Learning:</strong> object detection and model interpretability, evaluated against strong baselines such as YOLO, RT-DETR and Faster R-CNN.</li>
-                        <li><strong>Biomedical AI &amp; Healthcare (main focus):</strong> using AI to support diagnosis and care, where being able to explain a model's decision matters as much as its accuracy.</li>
-                        <li><strong>Environment &amp; Interdisciplinary Research:</strong> applying vision and learning methods to agriculture and environmental problems, and connecting them with other fields.</li>
-                    </ul>
+                    <h2><span id="h-interest"></span><span class="edslot" data-sec="interest"></span></h2>
+                    <ul class="bl" id="interests"></ul>
 
                     <div class="sec-row">
                         <div>
-                            <h2 id="projects-sec">STEM Club Web Platforms &amp; Systems</h2>
-                            <p class="role">Founder &amp; Lead Developer</p>
+                            <h2 id="projects-sec"><span id="h-proj"></span><span class="edslot" data-sec="projects"></span></h2>
+                            <p class="role" id="proj-role"></p>
                         </div>
                         <div id="projects-admin"></div>
                     </div>
-                    <p>To resolve daily bottlenecks for our 48-member STEM Club, I built two web platforms that replaced manual tracking and scattered posts.</p>
+                    <div id="proj-intro"></div>
                     <div id="projects-list"></div>
-                    <p style="margin-top:1.6rem">Building both systems taught me that good software starts with real frustration – making internal operations effortless while turning our club's resources into free, open knowledge for anyone to learn.</p>
+                    <div id="proj-outro" style="margin-top:1.6rem"></div>
 
-                    <h2>At a Glance</h2>
-                    <div class="stats">
-                        <div class="stat"><b>1</b><span>Scopus-indexed paper (accepted)</span></div>
-                        <div class="stat"><b>200+</b><span>Lab tools digitized</span></div>
-                        <div class="stat"><b>48</b><span>STEM Club members served</span></div>
-                        <div class="stat"><b>430+</b><span>Visits to the club website</span></div>
-                    </div>
-                    <dl class="kv" style="margin-top:1rem">
-                        <div><dt>Languages</dt><dd>Vietnamese (Native), English, Mandarin Chinese</dd></div>
-                        <div><dt>Interests</dt><dd>Chess, Swimming</dd></div>
-                    </dl>
+                    <h2><span id="h-glance"></span><span class="edslot" data-sec="glance"></span></h2>
+                    <div class="stats" id="stats"></div>
+                    <dl class="kv" id="kv" style="margin-top:1rem"></dl>
 
-                    <h2>Skills &amp; Tools</h2>
-                    <ul class="bl">
-                        <li><strong>Computer vision:</strong> PyTorch, ResNet101, Faster R-CNN, YOLOv8 / v9 / v11 / v12, RT-DETR</li>
-                        <li><strong>Evaluation:</strong> Grad-CAM, TorchMetrics, mAP, Precision, Recall</li>
-                        <li><strong>Prototyping:</strong> Gradio, dataset annotation</li>
-                        <li><strong>Web:</strong> HTML5, CSS3, JavaScript (ES6+), Firebase, GitHub Pages</li>
-                    </ul>
+                    <h2><span id="h-skills"></span><span class="edslot" data-sec="skills"></span></h2>
+                    <ul class="bl" id="skills"></ul>
 
-                    <h2>Milestones</h2>
-                    <ul class="tl">
-                        <li><span class="when">2025</span><div><strong>Fulbright 2025 STEM Mentorship Program</strong>Joined as a mentee and worked on explainable computer vision for strawberry disease detection.</div></li>
-                        <li><span class="when">2025 – Present</span><div><strong>Founder &amp; Lead Developer, STEM Club tools</strong>Built the Lab Inventory System and the STEM Club Official Website for a 48-member club.</div></li>
-                        <li><span class="when">2025</span><div><strong>Paper accepted at AICI 2027</strong>"An Explainable YOLOv9 Framework for Strawberry Disease Detection", a Scopus-indexed conference.</div></li>
-                        <li><span class="when">January 2027</span><div><strong>Conference presentation</strong>The paper will be presented at The Eighth International Conference on Artificial Intelligence and Computational Intelligence.</div></li>
-                    </ul>
+                    <h2><span id="h-miles"></span><span class="edslot" data-sec="miles"></span></h2>
+                    <ul class="tl" id="miles"></ul>
 
-                    <h2 id="contact-sec">Contact</h2>
-                    <p>Send a message directly to <a href="mailto:lailythuytien@gmail.com">lailythuytien@gmail.com</a></p>
+                    <h2 id="contact-sec"><span id="h-contact"></span><span class="edslot" data-sec="contact"></span></h2>
+                    <div id="contact-intro"></div>
                     <form class="form" id="contact-form" onsubmit="sendContact(event)" novalidate>
                         <div class="two">
                             <div><label class="lbl2" for="c-name">Your name</label><input class="field" id="c-name" type="text" maxlength="100" autocomplete="name" placeholder="Lai Tien"></div>
@@ -302,7 +287,7 @@
                         <div id="c-status" class="hidden" role="status"></div>
                         <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
                             <button class="btn" id="c-btn" type="submit">Send message</button>
-                            <a href="mailto:lailythuytien@gmail.com" style="font-size:.85rem">Or open your email app</a>
+                            <a id="c-mailto" href="#" style="font-size:.85rem">Or open your email app</a>
                         </div>
                     </form>
                 </div>
@@ -314,8 +299,8 @@
             <div class="doc">
                 <div class="row">
                     <div>
-                        <h1>Publications</h1>
-                        <p class="sub">For the latest updates, see <a href="https://github.com/lailythuytien" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+                        <h1 id="pubs-title"></h1>
+                        <p class="sub"><span id="pubs-sub"></span><span class="edslot" data-sec="pubs"></span></p>
                     </div>
                     <div id="pubs-admin"></div>
                 </div>
@@ -328,8 +313,8 @@
             <div class="doc">
                 <div class="row">
                     <div>
-                        <h1>Posts</h1>
-                        <p class="sub">Articles &amp; tutorials.</p>
+                        <h1 id="posts-title"></h1>
+                        <p class="sub"><span id="posts-sub"></span><span class="edslot" data-sec="posts"></span></p>
                     </div>
                     <div id="posts-admin"></div>
                 </div>
@@ -342,8 +327,8 @@
             <div class="doc" style="max-width:none">
                 <div class="row">
                     <div>
-                        <h1>My Art Gallery</h1>
-                        <p class="sub">A collection of artwork and drawings.</p>
+                        <h1 id="gal-title"></h1>
+                        <p class="sub"><span id="gal-sub"></span><span class="edslot" data-sec="gal"></span></p>
                     </div>
                     <div id="gallery-admin"></div>
                 </div>
@@ -354,8 +339,8 @@
 
     <footer>
         <div class="wrap foot">
-            <span>© 2026 Lai Ly Thuy Tien. All rights reserved.</span>
-            <span>i love panda · Water Fairy</span>
+            <span id="foot-l"></span>
+            <span><span id="foot-r"></span><span class="edslot" data-sec="foot"></span></span>
         </div>
     </footer>
 
@@ -386,8 +371,121 @@ const LS_KEY = "tien_portfolio_v1";
 const CONTACT_ENDPOINT = "https://formsubmit.co/ajax/lailythuytien@gmail.com";
 
 /* ================= DEFAULT CONTENT ================= */
+// Văn bản mặc định của các mục có thể chỉnh sửa khi đăng nhập admin.
+const SITE = {
+    name: "Lai Ly Thuy Tien",
+    photo: "fairy.jpg",
+    aff: "High School Student\nExperimental High School HCMUE\nAdvanced International Program",
+    see: "See [projects](#projects) and [publications](#publications).",
+    loc: "Ho Chi Minh City, Vietnam",
+    email: "lailythuytien@gmail.com",
+    github: "lailythuytien",
+    copy: "© 2026 Lai Ly Thuy Tien",
+
+    h_about: "About Me",
+    about: "I am a high school senior based in Ho Chi Minh City, Vietnam, studying in the Advanced International Program at Experimental High School HCMUE with a specialization in Mathematics, Physics and English. I am deeply passionate about Computer Vision, Machine Learning, and their transformative applications in [Biomedical AI & Healthcare](#publications), which is my main area of interest, as well as in environmental science.\n\nI aim to pursue research and applications that cross disciplinary boundaries, using AI as a tool to solve real problems in health and the environment. I intend to study Computer Science & Artificial Intelligence at university. Outside of academics, I enjoy chess, swimming and drawing.",
+
+    news: "**News:** Our paper on explainable YOLOv9 for strawberry disease detection was accepted at AICI 2027 (Scopus-indexed), and will be presented in January 2027.",
+
+    h_interest: "Research Interest",
+    interests: "**Computer Vision & Machine Learning:** object detection and model interpretability, evaluated against strong baselines such as YOLO, RT-DETR and Faster R-CNN.\n**Biomedical AI & Healthcare (main focus):** using AI to support diagnosis and care, where being able to explain a model's decision matters as much as its accuracy.\n**Environment & Interdisciplinary Research:** applying vision and learning methods to agriculture and environmental problems, and connecting them with other fields.",
+
+    h_proj: "STEM Club Web Platforms & Systems",
+    proj_role: "Founder & Lead Developer",
+    proj_intro: "To resolve daily bottlenecks for our 48-member STEM Club, I built two web platforms that replaced manual tracking and scattered posts.",
+    proj_outro: "Building both systems taught me that good software starts with real frustration – making internal operations effortless while turning our club's resources into free, open knowledge for anyone to learn.",
+
+    h_glance: "At a Glance",
+    stats: "1 | Scopus-indexed paper (accepted)\n200+ | Lab tools digitized\n48 | STEM Club members served\n430+ | Visits to the club website",
+    kv: "Languages | Vietnamese (Native), English, Mandarin Chinese\nInterests | Chess, Swimming",
+
+    h_skills: "Skills & Tools",
+    skills: "**Computer vision:** PyTorch, ResNet101, Faster R-CNN, YOLOv8 / v9 / v11 / v12, RT-DETR\n**Evaluation:** Grad-CAM, TorchMetrics, mAP, Precision, Recall\n**Prototyping:** Gradio, dataset annotation\n**Web:** HTML5, CSS3, JavaScript (ES6+), Firebase, GitHub Pages",
+
+    h_miles: "Milestones",
+    miles: "2025 | Fulbright 2025 STEM Mentorship Program | Joined as a mentee and worked on explainable computer vision for strawberry disease detection.\n2025 – Present | Founder & Lead Developer, STEM Club tools | Built the Lab Inventory System and the STEM Club Official Website for a 48-member club.\n2025 | Paper accepted at AICI 2027 | \"An Explainable YOLOv9 Framework for Strawberry Disease Detection\", a Scopus-indexed conference.\nJanuary 2027 | Conference presentation | The paper will be presented at The Eighth International Conference on Artificial Intelligence and Computational Intelligence.",
+
+    h_contact: "Contact",
+    contact_intro: "Send a message directly to [lailythuytien@gmail.com](mailto:lailythuytien@gmail.com)",
+
+    pubs_title: "Publications",
+    pubs_sub: "For the latest updates, see [GitHub](https://github.com/lailythuytien).",
+    posts_title: "Posts",
+    posts_sub: "Articles & tutorials.",
+    gal_title: "My Art Gallery",
+    gal_sub: "A collection of artwork and drawings.",
+
+    foot_l: "© 2026 Lai Ly Thuy Tien. All rights reserved.",
+    foot_r: "i love panda · Water Fairy"
+};
+
+// Các mục chỉnh sửa được: [khóa, nhãn, số dòng (bỏ trống = 1 dòng), gợi ý]
+const MD_HINT = 'Use **bold**, *italic* and [link text](https://...).';
+const SECS = {
+    side: { title: 'Edit profile info', btn: 'Edit info', extra: ['photo'], fields: [
+        ['name', 'Name'],
+        ['aff', 'Affiliation', 3, 'One line per row.'],
+        ['see', 'Line under affiliation', 1, 'Internal links: [projects](#projects). ' + MD_HINT],
+        ['loc', 'Location', 1, 'Leave empty to hide.'],
+        ['email', 'Email', 1, 'Leave empty to hide.'],
+        ['github', 'GitHub username (or full https:// link)', 1, 'Leave empty to hide.'],
+        ['copy', 'Small copyright line']
+    ] },
+    about: { title: 'Edit About', fields: [
+        ['h_about', 'Heading'],
+        ['about', 'Text', 12, 'A blank line starts a new paragraph. ' + MD_HINT]
+    ] },
+    news: { title: 'Edit news', btn: 'Edit news', fields: [
+        ['news', 'News line', 4, 'Leave empty to hide the news line. Start with **News:** for the bold label.']
+    ] },
+    interest: { title: 'Edit Research Interest', fields: [
+        ['h_interest', 'Heading'],
+        ['interests', 'Items', 9, 'One item per line. Example: **Title:** description. ' + MD_HINT]
+    ] },
+    projects: { title: 'Edit projects section text', fields: [
+        ['h_proj', 'Heading'],
+        ['proj_role', 'Role line'],
+        ['proj_intro', 'Intro paragraph', 3, MD_HINT],
+        ['proj_outro', 'Closing paragraph', 4, 'The project cards are edited with the buttons on each card. ' + MD_HINT]
+    ] },
+    glance: { title: 'Edit At a Glance', fields: [
+        ['h_glance', 'Heading'],
+        ['stats', 'Numbers', 5, 'One per line: number | label'],
+        ['kv', 'Details', 4, 'One per line: label | value']
+    ] },
+    skills: { title: 'Edit Skills & Tools', fields: [
+        ['h_skills', 'Heading'],
+        ['skills', 'Items', 7, 'One per line. Example: **Web:** HTML5, CSS3. ' + MD_HINT]
+    ] },
+    miles: { title: 'Edit Milestones', fields: [
+        ['h_miles', 'Heading'],
+        ['miles', 'Items', 10, 'One per line: when | title | description']
+    ] },
+    contact: { title: 'Edit Contact text', fields: [
+        ['h_contact', 'Heading'],
+        ['contact_intro', 'Intro text', 2, MD_HINT]
+    ] },
+    pubs: { title: 'Edit Publications heading', fields: [
+        ['pubs_title', 'Page title'],
+        ['pubs_sub', 'Subtitle', 2, MD_HINT]
+    ] },
+    posts: { title: 'Edit Posts heading', fields: [
+        ['posts_title', 'Page title'],
+        ['posts_sub', 'Subtitle', 2, MD_HINT]
+    ] },
+    gal: { title: 'Edit Gallery heading', fields: [
+        ['gal_title', 'Page title'],
+        ['gal_sub', 'Subtitle', 2, MD_HINT]
+    ] },
+    foot: { title: 'Edit footer', fields: [
+        ['foot_l', 'Left text'],
+        ['foot_r', 'Right text']
+    ] }
+};
+
 const DEFAULTS = {
     seeded: false,
+    site: {},
     projects: [
         {
             id: "p-inventory",
@@ -425,6 +523,7 @@ const DEFAULTS = {
 };
 
 /* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const asArray = v => Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []);
 const sid = s => String(s == null ? '' : s).replace(/[^\w-]/g, '');
@@ -441,11 +540,25 @@ function linkify(escaped) {
         return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>${trail}`;
     });
 }
+// Mini markup: **bold**, *italic*, [text](https://... | mailto:... | #anchor)
+function md(t) {
+    let s = esc(t);
+    s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|#)[^\s)]+)\)/g, (m, a, u) => {
+        const ext = /^https?:/.test(u);
+        return `<a href="${u}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${a}</a>`;
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<i>$2</i>');
+    return s;
+}
+const mdParas = t => String(t || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean).map(p => `<p class="jt">${md(p)}</p>`).join('');
+const mdLines = t => String(t || '').split('\n').map(s => md(s.trim())).join('<br>');
+const splitPipe = l => { const i = l.indexOf('|'); return i > -1 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : [l.trim(), '']; };
 
 /* ================= DATA / STORAGE ================= */
 let data = norm(readLocal());
 let isAdmin = false;
 let remote = null;
+const S = k => (data.site && typeof data.site[k] === 'string') ? data.site[k] : SITE[k];
 
 function readLocal() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
 function norm(v) {
@@ -455,6 +568,7 @@ function norm(v) {
     ['projects', 'publications', 'posts', 'gallery'].forEach(k => {
         out[k] = v[k] !== undefined ? asArray(v[k]).filter(Boolean) : (seeded ? [] : d[k]);
     });
+    out.site = (v.site && typeof v.site === 'object' && !Array.isArray(v.site)) ? v.site : {};
     return out;
 }
 async function persist() {
@@ -485,24 +599,24 @@ let theme = 'light';
 try { theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
 function applyTheme() {
     document.documentElement.setAttribute('data-theme', theme);
-    document.getElementById('theme-btn').textContent = theme === 'dark' ? 'Light' : 'Dark';
+    $('theme-btn').textContent = theme === 'dark' ? 'Light' : 'Dark';
 }
 function toggleTheme() { theme = theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('theme', theme); } catch (e) {} applyTheme(); }
 function toggleMenu() {
-    const h = document.getElementById('hdr'); h.classList.toggle('open');
-    document.getElementById('menu-btn').setAttribute('aria-expanded', h.classList.contains('open'));
+    const h = $('hdr'); h.classList.toggle('open');
+    $('menu-btn').setAttribute('aria-expanded', h.classList.contains('open'));
 }
 let toastT = null;
 function toast(msg) {
-    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    const el = $('toast'); el.textContent = msg; el.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400);
 }
 function showModal(html, small) {
-    const box = document.getElementById('mbox');
+    const box = $('mbox');
     box.className = 'mbox' + (small ? ' sm' : ''); box.innerHTML = html;
-    document.getElementById('modal').classList.remove('hidden');
+    $('modal').classList.remove('hidden');
 }
-function closeModal() { document.getElementById('modal').classList.add('hidden'); document.getElementById('mbox').innerHTML = ''; }
+function closeModal() { $('modal').classList.add('hidden'); $('mbox').innerHTML = ''; }
 
 /* ================= ROUTING ================= */
 const ROUTES = ['home', 'publications', 'posts', 'gallery'];
@@ -512,23 +626,88 @@ function route() {
     if (h === 'contact') { target = 'contact-sec'; h = 'home'; }
     else if (h === 'projects') { target = 'projects-sec'; h = 'home'; }
     if (!ROUTES.includes(h)) h = 'home';
-    ROUTES.forEach(r => document.getElementById('page-' + r).classList.toggle('on', r === h));
+    ROUTES.forEach(r => $('page-' + r).classList.toggle('on', r === h));
     document.querySelectorAll('.nav a[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === h));
-    document.getElementById('hdr').classList.remove('open');
-    document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
-    if (target) setTimeout(() => document.getElementById(target).scrollIntoView({ behavior: 'smooth' }), 30);
+    $('hdr').classList.remove('open');
+    $('menu-btn').setAttribute('aria-expanded', 'false');
+    if (target) setTimeout(() => $(target).scrollIntoView({ behavior: 'smooth' }), 30);
     else window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
 
 /* ================= RENDER ================= */
-function renderAll() { renderProjects(); renderPubs(); renderPosts(); renderGallery(); renderAdminBits(); }
+function renderAll() { renderSite(); renderProjects(); renderPubs(); renderPosts(); renderGallery(); renderAdminBits(); }
+
+function renderSite() {
+    const name = S('name');
+    document.title = name + ' | Computer Science / AI';
+    $('b-brand').textContent = name;
+    $('s-name').textContent = name;
+    const ph = $('s-photo'); ph.alt = name; ph.src = safeImg(S('photo')) || 'fairy.jpg';
+    $('s-aff').innerHTML = mdLines(S('aff'));
+    $('s-see').innerHTML = md(S('see'));
+    $('s-see').classList.toggle('hidden', !S('see'));
+    $('s-copy').textContent = S('copy');
+
+    const loc = S('loc'), em = S('email'), gh = S('github');
+    $('li-loc').classList.toggle('hidden', !loc); $('s-loc').textContent = loc;
+    $('li-email').classList.toggle('hidden', !em); $('s-email').textContent = em; $('s-email').href = 'mailto:' + em;
+    $('li-gh').classList.toggle('hidden', !gh);
+    const ghUrl = /^https?:\/\//i.test(gh) ? gh : 'https://github.com/' + encodeURIComponent(gh);
+    $('s-gh').href = ghUrl; $('s-gh').textContent = gh.replace(/^https?:\/\/(www\.)?github\.com\//i, '');
+    $('c-mailto').href = 'mailto:' + em;
+
+    $('h-about').textContent = S('h_about');
+    $('about-body').innerHTML = mdParas(S('about'));
+    const news = S('news').trim();
+    $('news').innerHTML = md(news); $('news').classList.toggle('hidden', !news);
+
+    $('h-interest').textContent = S('h_interest');
+    $('interests').innerHTML = lines(S('interests')).map(l => `<li>${md(l)}</li>`).join('');
+
+    $('h-proj').textContent = S('h_proj');
+    $('proj-role').textContent = S('proj_role'); $('proj-role').classList.toggle('hidden', !S('proj_role'));
+    $('proj-intro').innerHTML = mdParas(S('proj_intro'));
+    $('proj-outro').innerHTML = mdParas(S('proj_outro'));
+
+    $('h-glance').textContent = S('h_glance');
+    $('stats').innerHTML = lines(S('stats')).map(l => { const [a, b] = splitPipe(l); return `<div class="stat"><b>${esc(a)}</b><span>${esc(b)}</span></div>`; }).join('');
+    $('stats').classList.toggle('hidden', !lines(S('stats')).length);
+    $('kv').innerHTML = lines(S('kv')).map(l => { const [a, b] = splitPipe(l); return `<div><dt>${esc(a)}</dt><dd>${md(b)}</dd></div>`; }).join('');
+
+    $('h-skills').textContent = S('h_skills');
+    $('skills').innerHTML = lines(S('skills')).map(l => `<li>${md(l)}</li>`).join('');
+
+    $('h-miles').textContent = S('h_miles');
+    $('miles').innerHTML = lines(S('miles')).map(l => {
+        const p = l.split('|').map(s => s.trim());
+        return `<li><span class="when">${esc(p[0] || '')}</span><div><span class="tt">${esc(p[1] || '')}</span>${md(p.slice(2).join(' | '))}</div></li>`;
+    }).join('');
+
+    $('h-contact').textContent = S('h_contact');
+    $('contact-intro').innerHTML = mdParas(S('contact_intro'));
+
+    $('pubs-title').textContent = S('pubs_title'); $('pubs-sub').innerHTML = md(S('pubs_sub'));
+    $('posts-title').textContent = S('posts_title'); $('posts-sub').innerHTML = md(S('posts_sub'));
+    $('gal-title').textContent = S('gal_title'); $('gal-sub').innerHTML = md(S('gal_sub'));
+    $('foot-l').textContent = S('foot_l'); $('foot-r').textContent = S('foot_r');
+}
+
 function renderAdminBits() {
-    document.getElementById('chat-btn').textContent = isAdmin ? 'Bye bye' : 'Funny chat';
-    document.getElementById('projects-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openProject('')">Add project</button>` : '';
-    document.getElementById('pubs-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openPub('')">Add publication</button>` : '';
-    document.getElementById('posts-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openPost('')">New post</button>` : '';
-    document.getElementById('gallery-admin').innerHTML = isAdmin ? `<label class="btn btn-sm" style="cursor:pointer">Add images<input type="file" accept="image/*" multiple class="sr-only" onchange="addGallery(event)"></label>` : '';
+    $('chat-btn').textContent = isAdmin ? 'Bye bye' : 'Funny chat';
+    $('projects-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openProject('')">Add project</button>` : '';
+    $('pubs-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openPub('')">Add publication</button>` : '';
+    $('posts-admin').innerHTML = isAdmin ? `<button class="btn btn-sm" onclick="openPost('')">New post</button>` : '';
+    $('gallery-admin').innerHTML = isAdmin ? `<label class="btn btn-sm" style="cursor:pointer">Add images<input type="file" accept="image/*" multiple class="sr-only" onchange="addGallery(event)"></label>` : '';
+    document.querySelectorAll('.edslot').forEach(el => {
+        const sec = el.dataset.sec, c = SECS[sec];
+        let h = '';
+        if (isAdmin && c) {
+            h = `<button type="button" class="tbtn" onclick="openSec('${sec}')">${esc(c.btn || 'Edit')}</button>`;
+            if (sec === 'side') h += `<label class="tbtn" style="cursor:pointer">Change photo<input type="file" accept="image/*" class="sr-only" onchange="changePhoto(event)"></label>`;
+        }
+        el.innerHTML = h;
+    });
 }
 function adminTools(editFn, delFn, id) {
     if (!isAdmin) return '';
@@ -540,7 +719,7 @@ function stripHtml(kind, id, imgs) {
 }
 
 function renderProjects() {
-    const el = document.getElementById('projects-list');
+    const el = $('projects-list');
     el.innerHTML = data.projects.length ? data.projects.map(p => {
         const id = sid(p.id), href = safeHref(p.url);
         const imgs = asArray(p.images).map(safeImg).filter(Boolean);
@@ -571,7 +750,7 @@ function renderProjects() {
 }
 
 function renderPubs() {
-    const el = document.getElementById('pubs-list');
+    const el = $('pubs-list');
     el.innerHTML = data.publications.length ? `<ul class="pubs">${data.publications.map(p => {
         const id = sid(p.id);
         const authors = esc(p.authors).replace(/Lai Ly Thuy Tien|Lại Lý Thủy Tiên/gi, m => `<strong>${m}</strong>`);
@@ -588,7 +767,7 @@ function renderPubs() {
 }
 
 function renderPosts() {
-    const el = document.getElementById('posts-list');
+    const el = $('posts-list');
     el.innerHTML = data.posts.length ? data.posts.map(p => {
         const id = sid(p.id);
         const imgs = asArray(p.images).map(safeImg).filter(Boolean);
@@ -607,7 +786,7 @@ function renderPosts() {
 }
 
 function renderGallery() {
-    const el = document.getElementById('gallery-list');
+    const el = $('gallery-list');
     el.innerHTML = data.gallery.length ? data.gallery.map((g, i) => `
         <div class="tile">
             <button type="button" class="open" onclick="openLb('gal','${sid(g.id)}',${i})" aria-label="Open artwork ${i + 1}">
@@ -628,21 +807,21 @@ function openLb(kind, id, i) {
     }
     if (!lbList.length) return;
     lbIdx = Math.max(0, Math.min(i, lbList.length - 1));
-    paintLb(); document.getElementById('lb').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    paintLb(); $('lb').classList.remove('hidden'); document.body.style.overflow = 'hidden';
 }
 function paintLb() {
-    document.getElementById('lb-img').src = lbList[lbIdx] || '';
+    $('lb-img').src = lbList[lbIdx] || '';
     const multi = lbList.length > 1;
-    document.getElementById('lb-prev').style.display = multi ? 'block' : 'none';
-    document.getElementById('lb-next').style.display = multi ? 'block' : 'none';
-    document.getElementById('lb-count').textContent = multi ? `${lbIdx + 1} / ${lbList.length}` : '';
+    $('lb-prev').style.display = multi ? 'block' : 'none';
+    $('lb-next').style.display = multi ? 'block' : 'none';
+    $('lb-count').textContent = multi ? `${lbIdx + 1} / ${lbList.length}` : '';
 }
 function stepLb(d) { if (lbList.length < 2) return; lbIdx = (lbIdx + d + lbList.length) % lbList.length; paintLb(); }
-function closeLb() { document.getElementById('lb').classList.add('hidden'); document.body.style.overflow = ''; }
+function closeLb() { $('lb').classList.add('hidden'); document.body.style.overflow = ''; }
 document.addEventListener('keydown', e => {
-    const lbOpen = !document.getElementById('lb').classList.contains('hidden');
+    const lbOpen = !$('lb').classList.contains('hidden');
     if (lbOpen) { if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowRight') stepLb(1); else if (e.key === 'ArrowLeft') stepLb(-1); return; }
-    if (e.key === 'Escape' && !document.getElementById('modal').classList.contains('hidden')) closeModal();
+    if (e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal();
 });
 
 /* ================= IMAGES ================= */
@@ -673,7 +852,7 @@ function pickerHtml() {
         <div class="pk-grid" id="pk-grid"></div></div>`;
 }
 function paintPicker() {
-    const g = document.getElementById('pk-grid'); if (!g) return;
+    const g = $('pk-grid'); if (!g) return;
     g.innerHTML = editImgs.map((s, i) => `<div class="pk">
         <div class="ph"><img src="${esc(safeImg(s))}" alt="">${i === 0 ? '<span class="cv">COVER</span>' : ''}</div>
         <div class="ctl">
@@ -684,7 +863,7 @@ function paintPicker() {
 }
 async function pickImages(ev) {
     const files = Array.from(ev.target.files || []); if (!files.length) return;
-    const st = document.getElementById('pk-status'); st.textContent = 'Processing images...';
+    const st = $('pk-status'); st.textContent = 'Processing images...';
     for (const f of files) { try { editImgs.push(await compress(f)); } catch (e) { console.error(e); } }
     ev.target.value = ''; st.textContent = 'Done. The first image is the cover.'; paintPicker();
 }
@@ -709,20 +888,60 @@ function chatBtn() {
                 <button type="submit" class="btn btn-sm">Send</button>
             </div>
         </form>`, true);
-    setTimeout(() => { const p = document.getElementById('pin'); if (p) p.focus(); }, 30);
+    setTimeout(() => { const p = $('pin'); if (p) p.focus(); }, 30);
 }
 function secretMsg() {
-    const inp = document.getElementById('pin'), el = document.getElementById('pin-msg');
+    const inp = $('pin'), el = $('pin-msg');
     if (inp) { inp.value = ''; inp.focus(); }
     if (el) { el.className = 'msg-ok'; el.textContent = 'Your secret message has been sent. I will read it when the stars align. Thank you for stopping by!'; }
 }
 async function doLogin(e) {
     e.preventDefault();
-    const v = document.getElementById('pin').value.trim();
+    const v = $('pin').value.trim();
     let h = '';
     try { h = await sha256(v); } catch (err) { secretMsg(); return; }
     if (ADMIN_HASHES.includes(h)) { isAdmin = true; closeModal(); renderAll(); }
     else secretMsg();
+}
+
+/* ================= ADMIN: site text sections ================= */
+function fld2(k, label, val, rows, hint) {
+    const v = esc(val || '');
+    const input = rows
+        ? `<textarea class="field" id="e-${k}" rows="${rows}">${v}</textarea>`
+        : `<input class="field" id="e-${k}" type="text" value="${v}">`;
+    return `<div><label class="lbl2" for="e-${k}">${esc(label)}</label>${input}${hint ? `<p class="hint">${esc(hint)}</p>` : ''}</div>`;
+}
+function openSec(sec) {
+    const c = SECS[sec]; if (!c) return;
+    showModal(`<h3>${esc(c.title)}</h3>
+    <form onsubmit="saveSec(event,'${sec}')">
+        ${c.fields.map(([k, l, r, h]) => fld2(k, l, S(k), r, h)).join('')}
+        <div class="actions" style="justify-content:space-between">
+            <button type="button" class="btn btn-line btn-sm" onclick="resetSec('${sec}')">Reset to default</button>
+            <span style="display:flex;gap:.6rem"><button type="button" class="btn btn-line btn-sm" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-sm">Save</button></span>
+        </div>
+    </form>`);
+}
+async function saveSec(e, sec) {
+    e.preventDefault();
+    const c = SECS[sec]; data.site = data.site || {};
+    c.fields.forEach(([k]) => { data.site[k] = $('e-' + k).value.trim(); });
+    closeModal(); renderAll(); if (await persist()) toast('Saved');
+}
+async function resetSec(sec) {
+    if (!confirm('Reset this section to the default text?')) return;
+    const c = SECS[sec]; data.site = data.site || {};
+    c.fields.forEach(([k]) => { delete data.site[k]; });
+    (c.extra || []).forEach(k => { delete data.site[k]; });
+    closeModal(); renderAll(); if (await persist()) toast('Reset');
+}
+async function changePhoto(ev) {
+    const f = (ev.target.files || [])[0]; if (!f) return;
+    toast('Processing image...');
+    try { data.site = data.site || {}; data.site.photo = await compress(f, 900, 0.85); }
+    catch (e) { console.error(e); toast('Could not read that image.'); return; }
+    ev.target.value = ''; renderAll(); if (await persist()) toast('Saved');
 }
 
 /* ================= ADMIN: projects ================= */
@@ -748,7 +967,7 @@ function openProject(id) {
 }
 async function saveProject(e, id) {
     e.preventDefault();
-    const g = k => document.getElementById(k).value.trim();
+    const g = k => $(k).value.trim();
     const url = g('f-url');
     if (url && !safeHref(url)) { toast('The link must start with https://'); return; }
     const obj = { id: id || newId(), title: g('f-title'), url, summary: g('f-summary'), images: editImgs.slice() };
@@ -786,7 +1005,7 @@ function openPub(id) {
 }
 async function savePub(e, id) {
     e.preventDefault();
-    const g = k => document.getElementById(k).value.trim();
+    const g = k => $(k).value.trim();
     const links = { url: g('f-url'), demo: g('f-demo'), code: g('f-code') };
     for (const k in links) { if (links[k] && !safeHref(links[k])) { toast('Links must start with https://'); return; } }
     const obj = { id: id || newId(), authors: g('f-authors'), title: g('f-title'), url: links.url, venue: g('f-venue'), year: g('f-year'), status: g('f-status'), demo: links.demo, code: links.code };
@@ -815,9 +1034,9 @@ function openPost(id) {
 }
 async function savePost(e, id) {
     e.preventDefault();
-    const g = k => document.getElementById(k).value.trim();
+    const g = k => $(k).value.trim();
     const old = id ? data.posts.find(x => sid(x.id) === id) : null;
-    const obj = { id: id || newId(), title: g('f-title'), tag: g('f-tag'), body: document.getElementById('f-body').value.trim(), images: editImgs.slice(), date: old && old.date ? old.date : new Date().toLocaleDateString('en-GB') };
+    const obj = { id: id || newId(), title: g('f-title'), tag: g('f-tag'), body: $('f-body').value.trim(), images: editImgs.slice(), date: old && old.date ? old.date : new Date().toLocaleDateString('en-GB') };
     const i = data.posts.findIndex(x => sid(x.id) === id);
     if (id && i > -1) data.posts[i] = obj; else data.posts.unshift(obj);
     closeModal(); renderAll(); if (await persist()) toast('Saved');
@@ -841,17 +1060,17 @@ async function delGallery(id) {
 
 /* ================= CONTACT FORM ================= */
 function setStatus(type, text) {
-    const el = document.getElementById('c-status');
+    const el = $('c-status');
     if (!type) { el.className = 'hidden'; el.textContent = ''; return; }
     el.className = type === 'ok' ? 'msg-ok' : 'msg-err'; el.textContent = text;
 }
 async function sendContact(e) {
     e.preventDefault();
-    const name = document.getElementById('c-name').value.trim();
-    const email = document.getElementById('c-email').value.trim();
-    const subject = document.getElementById('c-subject').value.trim();
-    const message = document.getElementById('c-message').value.trim();
-    if (document.getElementById('c-hp').value) { setStatus('ok', 'Message sent. Thank you!'); return; }
+    const name = $('c-name').value.trim();
+    const email = $('c-email').value.trim();
+    const subject = $('c-subject').value.trim();
+    const message = $('c-message').value.trim();
+    if ($('c-hp').value) { setStatus('ok', 'Message sent. Thank you!'); return; }
     if (!name) return setStatus('err', 'Please enter your name.');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setStatus('err', 'Please enter a valid email.');
     if (!subject) return setStatus('err', 'Please enter a subject.');
@@ -860,7 +1079,7 @@ async function sendContact(e) {
     const wait = Math.ceil((30000 - (Date.now() - last)) / 1000);
     if (wait > 0) return setStatus('err', `Please wait ${wait}s before sending another message.`);
 
-    const btn = document.getElementById('c-btn'); btn.disabled = true; btn.textContent = 'Sending...'; setStatus(null);
+    const btn = $('c-btn'); btn.disabled = true; btn.textContent = 'Sending...'; setStatus(null);
     try {
         const res = await fetch(CONTACT_ENDPOINT, {
             method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -872,8 +1091,8 @@ async function sendContact(e) {
         e.target.reset(); setStatus('ok', 'Message sent. Thank you, I will reply by email.');
     } catch (err) {
         console.error(err);
-        const mailto = `mailto:lailythuytien@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' <' + email + '>')}`;
-        const el = document.getElementById('c-status');
+        const mailto = `mailto:${S('email')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message + '\n\n' + name + ' <' + email + '>')}`;
+        const el = $('c-status');
         el.className = 'msg-err'; el.innerHTML = 'The message could not be sent. Please try again or <a href="' + esc(mailto) + '">open your email app</a>.';
     } finally { btn.disabled = false; btn.textContent = 'Send message'; }
 }
